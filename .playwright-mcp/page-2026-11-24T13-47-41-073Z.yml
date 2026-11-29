@@ -1,0 +1,170 @@
+- generic [ref=f1e1]:
+  - main [ref=f1e2]:
+    - generic [ref=f1e4]:
+      - link "BLACK GHOST home" [ref=f1e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f1e9]: BLACK GHOST
+      - navigation [ref=f1e10]:
+        - link "Studio" [ref=f1e11] [cursor=pointer]:
+          - /url: /studio
+        - link "Showcase" [ref=f1e12] [cursor=pointer]:
+          - /url: /#showcase
+        - link "Pricing" [active] [ref=f1e13] [cursor=pointer]:
+          - /url: /#pricing
+      - generic [ref=f1e14]:
+        - generic [ref=f1e15]:
+          - generic [ref=f1e17]: "150"
+          - generic [ref=f1e18]: credits
+        - button "Sign In" [ref=f1e20] [cursor=pointer]
+        - link "Get Started" [ref=f1e23] [cursor=pointer]:
+          - /url: /studio
+    - generic [ref=f1e26]:
+      - generic [ref=f1e27]:
+        - generic [ref=f1e28]: AI cinema studio · zero setup
+        - heading "Turn Imagination Into Cinema" [level=1] [ref=f1e32]: Turn ImaginationInto Cinema
+        - paragraph [ref=f1e33]: Create breathtaking AI video and image sequences in seconds. Direct every frame with cinematic presets, camera movements, and instant HD downloads — no GPU, no waitlist.
+      - generic [ref=f1e34]:
+        - generic [ref=f1e36]:
+          - generic [ref=f1e37]:
+            - textbox "Cinematic prompt" [ref=f1e41]:
+              - /placeholder: Describe the scene you want to bring to life...
+            - button "Voice to cinema" [ref=f1e42] [cursor=pointer]
+          - button "Create Now" [ref=f1e46] [cursor=pointer]
+        - generic [ref=f1e50]:
+          - button "a ghost drifting through a rain-soaked neon al..." [ref=f1e51] [cursor=pointer]
+          - button "luxury watch rotating in a volumetric studio b..." [ref=f1e52] [cursor=pointer]
+          - button "drone pan over a frozen gothic cathedral at da..." [ref=f1e53] [cursor=pointer]
+      - generic [ref=f1e54]: Directed by you · rendered by BLACK GHOST
+    - generic [ref=f1e62]:
+      - generic [ref=f1e63]:
+        - generic [ref=f1e64]:
+          - paragraph [ref=f1e65]: The showcase
+          - heading "Frames that feel impossibly real." [level=2] [ref=f1e66]
+        - paragraph [ref=f1e67]: A curated collection of AI-directed moments. Every frame begins with a sentence and ends with a story.
+      - generic [ref=f1e68]:
+        - generic [ref=f1e69]:
+          - img "Midnight Reverie" [ref=f1e70]
+          - generic [ref=f1e74]:
+            - paragraph [ref=f1e75]: Dark Fantasy
+            - heading "Midnight Reverie" [level=3] [ref=f1e76]
+        - generic [ref=f1e80]:
+          - img "Chrome Bloom" [ref=f1e81]
+          - generic [ref=f1e85]:
+            - paragraph [ref=f1e86]: Commercial Ad
+            - heading "Chrome Bloom" [level=3] [ref=f1e87]
+        - generic [ref=f1e91]:
+          - img "Neon Ghost" [ref=f1e92]
+          - generic [ref=f1e96]:
+            - paragraph [ref=f1e97]: Cinematic 4K
+            - heading "Neon Ghost" [level=3] [ref=f1e98]
+        - generic [ref=f1e102]:
+          - img "Orbital Silence" [ref=f1e103]
+          - generic [ref=f1e107]:
+            - paragraph [ref=f1e108]: Documentary
+            - heading "Orbital Silence" [level=3] [ref=f1e109]
+        - generic [ref=f1e113]:
+          - img "Porcelain Storm" [ref=f1e114]
+          - generic [ref=f1e118]:
+            - paragraph [ref=f1e119]: Anime & 3D
+            - heading "Porcelain Storm" [level=3] [ref=f1e120]
+        - generic [ref=f1e124]:
+          - img "The Last Frame" [ref=f1e125]
+          - generic [ref=f1e129]:
+            - paragraph [ref=f1e130]: Cinematic 4K
+            - heading "The Last Frame" [level=3] [ref=f1e131]
+      - link "Direct your own frame in the studio" [ref=f1e136] [cursor=pointer]:
+        - /url: /studio
+    - generic [ref=f1e138]:
+      - generic [ref=f1e139]:
+        - paragraph [ref=f1e140]: Membership
+        - heading "Choose your level of obsession." [level=2] [ref=f1e141]
+        - paragraph [ref=f1e142]: Start free with 150 credits. Upgrade instantly for unlimited cinematic freedom.
+      - generic [ref=f1e143]:
+        - generic [ref=f1e146]:
+          - generic [ref=f1e148]:
+            - heading "Ghost Starter" [level=3] [ref=f1e149]
+            - paragraph [ref=f1e150]: For the first spark of an idea.
+          - generic [ref=f1e151]:
+            - generic [ref=f1e152]: $29
+            - generic [ref=f1e153]: /mo
+          - generic [ref=f1e154]: 1,500 credits
+          - list [ref=f1e159]:
+            - listitem [ref=f1e160]: 1,500 monthly credits
+            - listitem [ref=f1e163]: Standard generation queue
+            - listitem [ref=f1e166]: HD downloads
+            - listitem [ref=f1e169]: Full commercial license
+          - button "Choose Starter" [ref=f1e172] [cursor=pointer]
+        - generic [ref=f1e176]:
+          - generic [ref=f1e178]:
+            - heading "Ghost Creator" [level=3] [ref=f1e179]
+            - paragraph [ref=f1e180]: For creators shipping every week.
+          - generic [ref=f1e181]:
+            - generic [ref=f1e182]: $49
+            - generic [ref=f1e183]: /mo
+          - generic [ref=f1e184]: 3,000 credits
+          - list [ref=f1e189]:
+            - listitem [ref=f1e190]: 3,000 monthly credits
+            - listitem [ref=f1e193]: Priority generation queue
+            - listitem [ref=f1e196]: Director presets
+            - listitem [ref=f1e199]: Full commercial license
+          - button "Choose Creator" [ref=f1e202] [cursor=pointer]
+        - generic [ref=f1e206]:
+          - generic [ref=f1e207]:
+            - generic [ref=f1e208]:
+              - heading "Ghost Pro" [level=3] [ref=f1e209]
+              - paragraph [ref=f1e210]: For studios with a pulse.
+            - generic [ref=f1e211]: Most Popular
+          - generic [ref=f1e212]:
+            - generic [ref=f1e213]: $99
+            - generic [ref=f1e214]: /mo
+          - generic [ref=f1e215]: 7,000 credits
+          - list [ref=f1e220]:
+            - listitem [ref=f1e221]: 7,000 monthly credits
+            - listitem [ref=f1e224]: Highest priority queue
+            - listitem [ref=f1e227]: Advanced camera controls
+            - listitem [ref=f1e230]: Full commercial license
+          - button "Choose Pro" [ref=f1e233] [cursor=pointer]
+        - generic [ref=f1e237]:
+          - generic [ref=f1e239]:
+            - heading "Ghost Studio" [level=3] [ref=f1e240]
+            - paragraph [ref=f1e241]: For teams building worlds.
+          - generic [ref=f1e242]:
+            - generic [ref=f1e243]: $149
+            - generic [ref=f1e244]: /mo
+          - generic [ref=f1e245]: 12,000 credits
+          - list [ref=f1e250]:
+            - listitem [ref=f1e251]: 12,000 monthly credits
+            - listitem [ref=f1e254]: Team workspace ready
+            - listitem [ref=f1e257]: Batch generation
+            - listitem [ref=f1e260]: Full commercial license
+          - button "Choose Studio" [ref=f1e263] [cursor=pointer]
+        - generic [ref=f1e267]:
+          - generic [ref=f1e269]:
+            - heading "Ghost Enterprise" [level=3] [ref=f1e270]
+            - paragraph [ref=f1e271]: For limitless cinematic output.
+          - generic [ref=f1e272]:
+            - generic [ref=f1e273]: $400
+            - generic [ref=f1e274]: /mo
+          - generic [ref=f1e275]: 40,000 credits
+          - list [ref=f1e280]:
+            - listitem [ref=f1e281]: 40,000 monthly credits
+            - listitem [ref=f1e284]: Dedicated capacity
+            - listitem [ref=f1e287]: Custom model routing
+            - listitem [ref=f1e290]: Full commercial license
+          - button "Choose Enterprise" [ref=f1e293] [cursor=pointer]
+    - generic [ref=f1e296]:
+      - paragraph [ref=f1e297]: The next frame is yours
+      - heading "Open the studio." [level=2] [ref=f1e298]
+      - paragraph [ref=f1e299]: 150 free credits are waiting. No setup, no hardware, no compromise.
+      - link "Enter BLACK GHOST Studio" [ref=f1e300] [cursor=pointer]:
+        - /url: /studio
+    - generic [ref=f1e302]:
+      - generic [ref=f1e303]: BLACK GHOST
+      - paragraph [ref=f1e307]: Directed by imagination. Rendered in the dark.
+      - generic [ref=f1e308]:
+        - link "Studio" [ref=f1e309] [cursor=pointer]:
+          - /url: /studio
+        - link "Pricing" [ref=f1e310] [cursor=pointer]:
+          - /url: /#pricing
+  - button "Open Next.js Dev Tools" [ref=f1e316] [cursor=pointer]
+  - alert [ref=f1e320]

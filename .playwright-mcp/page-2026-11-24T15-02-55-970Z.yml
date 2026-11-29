@@ -1,0 +1,113 @@
+- generic [active] [ref=f3e1]:
+  - complementary "Workspace navigation" [ref=f3e2]:
+    - generic [ref=f3e3]:
+      - link "BLACK GHOST home" [ref=f3e4] [cursor=pointer]:
+        - /url: /
+      - button "Collapse sidebar" [expanded] [ref=f3e10] [cursor=pointer]
+    - button "New Creation" [ref=f3e13] [cursor=pointer]
+    - navigation "Primary navigation" [ref=f3e18]:
+      - link "Home / Explore" [ref=f3e19] [cursor=pointer]:
+        - /url: /
+      - link "AI Video & Image Studio" [ref=f3e25] [cursor=pointer]:
+        - /url: /studio
+      - link "AI Video & Image Editor" [ref=f3e33] [cursor=pointer]:
+        - /url: /studio/edit
+        - generic [ref=f3e39]: PRO
+        - generic: AI Video & Image Editor · PRO
+      - button "Plugins & Extensions" [ref=f3e40] [cursor=pointer]
+      - button "Creations Vault & History" [ref=f3e46] [cursor=pointer]
+      - button "Rate BLACK GHOST" [ref=f3e53] [cursor=pointer]
+      - button "AI Support & Prompt Troubleshooter" [ref=f3e58] [cursor=pointer]
+    - generic [ref=f3e64]:
+      - link "Billing & Subscription" [ref=f3e65] [cursor=pointer]:
+        - /url: /billing
+      - button "Settings" [ref=f3e71] [cursor=pointer]
+  - main [ref=f3e129]:
+    - generic [ref=f3e131]:
+      - link "BLACK GHOST home" [ref=f3e132] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f3e136]: BLACK GHOST
+      - navigation [ref=f3e137]:
+        - link "Studio" [ref=f3e138] [cursor=pointer]:
+          - /url: /studio
+        - link "Editor" [ref=f3e139] [cursor=pointer]:
+          - /url: /studio/edit
+        - link "Pricing" [ref=f3e140] [cursor=pointer]:
+          - /url: /#pricing
+      - generic [ref=f3e141]:
+        - textbox "Search BLACK GHOST" [ref=f3e142]:
+          - /placeholder: We can do what the blue genie can't do
+        - button "Plugins" [ref=f3e144] [cursor=pointer]
+      - generic [ref=f3e149]:
+        - button "AI support" [ref=f3e150] [cursor=pointer]
+        - generic [ref=f3e158]:
+          - generic [ref=f3e160]: "100"
+          - generic [ref=f3e161]: credits
+        - button "Google" [ref=f3e163] [cursor=pointer]
+        - link "Launch Studio" [ref=f3e166] [cursor=pointer]:
+          - /url: /studio
+    - generic [ref=f3e168]:
+      - generic [ref=f3e169]:
+        - generic [ref=f3e170]:
+          - paragraph [ref=f3e171]: The studio
+          - heading "Direct the impossible." [level=1] [ref=f3e172]
+          - paragraph [ref=f3e173]: Every generation is enhanced, directed, and saved to your private gallery.
+        - generic [ref=f3e174]:
+          - generic [ref=f3e175]:
+            - paragraph [ref=f3e176]: Available
+            - paragraph [ref=f3e177]: "100"
+          - generic [ref=f3e179]:
+            - paragraph [ref=f3e180]: This render
+            - paragraph [ref=f3e181]: 40 credits
+      - generic [ref=f3e182]:
+        - generic [ref=f3e183]:
+          - generic [ref=f3e184]:
+            - paragraph [ref=f3e185]: Generation mode
+            - generic [ref=f3e186]:
+              - button "Text-to-Video" [ref=f3e187] [cursor=pointer]
+              - button "Image-to-Video" [ref=f3e190] [cursor=pointer]
+              - button "Text-to-Image" [ref=f3e196] [cursor=pointer]
+          - generic [ref=f3e201]:
+            - paragraph [ref=f3e202]: Director preset
+            - generic [ref=f3e203]:
+              - button "Cinematic 4K" [ref=f3e204] [cursor=pointer]
+              - button "Dark Fantasy" [ref=f3e205] [cursor=pointer]
+              - button "Anime & 3D" [ref=f3e206] [cursor=pointer]
+              - button "Documentary" [ref=f3e207] [cursor=pointer]
+              - button "Commercial Ad" [ref=f3e208] [cursor=pointer]
+          - generic [ref=f3e209]:
+            - generic [ref=f3e210]:
+              - paragraph [ref=f3e211]: Aspect
+              - generic [ref=f3e212]:
+                - button "16:9" [ref=f3e213] [cursor=pointer]
+                - button "9:16" [ref=f3e214] [cursor=pointer]
+                - button "1:1" [ref=f3e215] [cursor=pointer]
+            - generic [ref=f3e216]:
+              - paragraph [ref=f3e217]: Camera
+              - combobox [ref=f3e218]:
+                - option "Slow Dolly In" [selected]
+                - option "Orbit"
+                - option "Drone Pan"
+                - option "Static Tripod"
+          - generic [ref=f3e219]:
+            - generic [ref=f3e220]:
+              - paragraph [ref=f3e221]: Your direction
+              - generic [ref=f3e222]: auto-enhanced
+            - generic [ref=f3e223]:
+              - textbox "A ghost drifting through a rain-soaked neon alley, slow dolly in..." [ref=f3e224]: monochrome cathedral in fog
+              - button "Voice input" [ref=f3e225] [cursor=pointer]
+            - button "Preview cinematic enhancement" [ref=f3e229] [cursor=pointer]
+          - button "Generate Video" [ref=f3e234] [cursor=pointer]
+        - generic [ref=f3e239]:
+          - generic [ref=f3e240]:
+            - paragraph [ref=f3e242]: Rendered output
+            - generic [ref=f3e244]:
+              - heading "Your frame awaits." [level=2] [ref=f3e252]
+              - paragraph [ref=f3e253]: Write a direction on the left, choose a director preset, and let BLACK GHOST compose the scene.
+          - generic [ref=f3e254]:
+            - generic [ref=f3e255]:
+              - paragraph [ref=f3e256]: Your gallery
+              - generic [ref=f3e257]: 0 saved frames
+            - paragraph [ref=f3e258]: Generated media will appear here automatically.
+  - button "Open Next.js Dev Tools" [ref=f3e264] [cursor=pointer]
+  - alert [ref=f3e268]: Studio — BLACK GHOST

@@ -1,0 +1,913 @@
+- generic [active] [ref=f4e1]:
+  - complementary "Workspace navigation" [ref=f4e2]:
+    - generic [ref=f4e3]:
+      - link "BLACK GHOST home" [ref=f4e4]:
+        - /url: /
+      - button "Collapse sidebar" [expanded] [ref=f4e10]
+    - button "New Creation" [ref=f4e13]
+    - navigation "Primary navigation" [ref=f4e18]:
+      - link "Home / Explore" [ref=f4e19]:
+        - /url: /
+      - link "AI Video & Image Studio" [ref=f4e25]:
+        - /url: /studio
+      - link "AI Video & Image Editor" [ref=f4e33]:
+        - /url: /studio/edit
+        - generic [ref=f4e39]: PRO
+        - generic: AI Video & Image Editor · PRO
+      - button "Plugins & Extensions" [ref=f4e40]
+      - button "Creations Vault & History" [ref=f4e46]
+      - button "Rate BLACK GHOST" [ref=f4e53]
+      - button "AI Support & Prompt Troubleshooter" [ref=f4e58]
+    - generic [ref=f4e64]:
+      - link "Billing & Subscription" [ref=f4e65]:
+        - /url: /billing
+      - button "Settings" [ref=f4e71]
+  - main [ref=f4e78]:
+    - generic [ref=f4e80]:
+      - link "BLACK GHOST home" [ref=f4e81]:
+        - /url: /
+        - generic [ref=f4e85]: BLACK GHOST
+      - navigation [ref=f4e86]:
+        - link "Studio" [ref=f4e87]:
+          - /url: /studio
+        - link "Editor" [ref=f4e88]:
+          - /url: /studio/edit
+        - link "Cursors" [ref=f4e89]:
+          - /url: /cursors
+        - link "Pricing" [ref=f4e90]:
+          - /url: /#pricing
+      - generic [ref=f4e91]:
+        - textbox "Search BLACK GHOST" [ref=f4e92]:
+          - /placeholder: We can do what the blue genie can't do
+        - button "Plugins" [ref=f4e94]
+      - generic [ref=f4e99]:
+        - button "AI support" [ref=f4e100]
+        - generic [ref=f4e108]:
+          - generic [ref=f4e110]: "100"
+          - generic [ref=f4e111]: credits
+        - button "Sign In / Sign Up" [ref=f4e113]
+        - link "Launch Studio" [ref=f4e116]:
+          - /url: /studio
+    - generic [ref=f4e119]:
+      - generic [ref=f4e120]:
+        - generic [ref=f4e121]: The cinematic intelligence engine
+        - heading "Turn Imagination Into Cinema" [level=1] [ref=f4e127]
+        - paragraph [ref=f4e128]: Direct, render, and refine studio-grade video from a single sentence. BLACK GHOST turns thought into motion with uncanny consistency, frame after frame.
+        - generic [ref=f4e129]:
+          - generic [ref=f4e130]: Cinematic prompt
+          - textbox "Cinematic prompt" [ref=f4e131]:
+            - /placeholder: Describe the cinema you want to create...
+          - button "Start voice input" [ref=f4e132]
+          - button "Generate cinematic prompt in studio" [ref=f4e136]:
+            - generic [ref=f4e137]: Create
+        - generic [ref=f4e141]:
+          - button "Chrome cathedral in drifting fog, slow dolly" [ref=f4e142]
+          - button "Midnight sports car, wet asphalt, tracking shot" [ref=f4e143]
+          - button "Monochrome orchid bloom, macro lens, 8K RAW" [ref=f4e144]
+          - button "Silhouette crossing a neon-free skyline, 60FPS" [ref=f4e145]
+        - generic [ref=f4e146]:
+          - generic [ref=f4e147]: 48M+ Active Creators Worldwide
+          - generic [ref=f4e150]: 1.4B+ Videos Rendered
+          - generic [ref=f4e153]: 99.99% Uptime
+        - generic [ref=f4e156]:
+          - generic [ref=f4e157]: 100 credits ready · 100 free on arrival
+          - button "Ask the AI Director" [ref=f4e158]
+      - generic [ref=f4e159]:
+        - generic [ref=f4e161]:
+          - img "SCENE 01 / 8K RAW" [ref=f4e162]
+          - generic [ref=f4e164]:
+            - generic [ref=f4e165]: SCENE 01 / 8K RAW
+            - generic [ref=f4e166]: LIVE
+        - generic [ref=f4e168]:
+          - img "SCENE 02 / 60FPS" [ref=f4e169]
+          - generic [ref=f4e171]:
+            - generic [ref=f4e172]: SCENE 02 / 60FPS
+            - generic [ref=f4e173]: LIVE
+        - generic [ref=f4e175]:
+          - img "SCENE 03 / CINEMA" [ref=f4e176]
+          - generic [ref=f4e178]:
+            - generic [ref=f4e179]: SCENE 03 / CINEMA
+            - generic [ref=f4e180]: LIVE
+        - generic [ref=f4e182]:
+          - paragraph [ref=f4e183]: 18ms
+          - paragraph [ref=f4e184]: Edge latency
+    - region "Trusted by creative teams" [ref=f4e185]:
+      - paragraph [ref=f4e186]: Trusted by teams who refuse the ordinary
+      - generic [ref=f4e188]:
+        - generic [ref=f4e189]: AURUM FILMS
+        - generic [ref=f4e190]: NOIR HOUSE
+        - generic [ref=f4e191]: VANTAGE
+        - generic [ref=f4e192]: MONOLITH STUDIO
+        - generic [ref=f4e193]: NORTH//FRAME
+        - generic [ref=f4e194]: OBSCURA
+        - generic [ref=f4e195]: HALO & CO.
+        - generic [ref=f4e196]: SILVERLINE
+        - generic [ref=f4e197]: ATELIER 09
+        - generic [ref=f4e198]: BLACKBOX
+        - generic [ref=f4e199]: AURUM FILMS
+        - generic [ref=f4e200]: NOIR HOUSE
+        - generic [ref=f4e201]: VANTAGE
+        - generic [ref=f4e202]: MONOLITH STUDIO
+        - generic [ref=f4e203]: NORTH//FRAME
+        - generic [ref=f4e204]: OBSCURA
+        - generic [ref=f4e205]: HALO & CO.
+        - generic [ref=f4e206]: SILVERLINE
+        - generic [ref=f4e207]: ATELIER 09
+        - generic [ref=f4e208]: BLACKBOX
+    - generic [ref=f4e210]:
+      - generic [ref=f4e211]:
+        - generic [ref=f4e212]:
+          - paragraph [ref=f4e213]: Live showcase
+          - heading "Twelve frames. Infinite directions." [level=2] [ref=f4e214]
+          - paragraph [ref=f4e215]: Every render below was directed in BLACK GHOST. Hover to preview, then remix any prompt into your own scene.
+        - generic [ref=f4e216]: 12 live renders
+      - generic [ref=f4e218]:
+        - generic [ref=f4e220]:
+          - generic [ref=f4e221]:
+            - img "Cathedral of Ash cinematic render" [ref=f4e222]
+            - generic [ref=f4e224]:
+              - generic [ref=f4e225]: 8K RAW
+              - generic [ref=f4e226]: 60FPS
+            - generic [ref=f4e227]:
+              - paragraph [ref=f4e228]: Cathedral of Ash
+              - paragraph [ref=f4e229]: obsidian cathedral in drifting ash fog, extreme wide dolly
+          - generic [ref=f4e230]:
+            - generic [ref=f4e231]: 40 credits · 16:9
+            - button "Remix prompt for Cathedral of Ash" [ref=f4e232]:
+              - generic [ref=f4e233]: Remix Prompt
+        - generic [ref=f4e235]:
+          - generic [ref=f4e236]:
+            - img "Silver Velocity cinematic render" [ref=f4e237]
+            - generic [ref=f4e239]: 60FPS
+            - generic [ref=f4e241]:
+              - paragraph [ref=f4e242]: Silver Velocity
+              - paragraph [ref=f4e243]: silver grand tourer on wet asphalt, low tracking shot
+          - generic [ref=f4e244]:
+            - generic [ref=f4e245]: 40 credits · 16:9
+            - button "Remix prompt for Silver Velocity" [ref=f4e246]:
+              - generic [ref=f4e247]: Remix Prompt
+        - generic [ref=f4e249]:
+          - generic [ref=f4e250]:
+            - img "The Last Reel cinematic render" [ref=f4e251]
+            - generic [ref=f4e253]: 8K RAW
+            - generic [ref=f4e255]:
+              - paragraph [ref=f4e256]: The Last Reel
+              - paragraph [ref=f4e257]: old cinema projector in a dark room, volumetric haze
+          - generic [ref=f4e258]:
+            - generic [ref=f4e259]: 40 credits · 16:9
+            - button "Remix prompt for The Last Reel" [ref=f4e260]:
+              - generic [ref=f4e261]: Remix Prompt
+        - generic [ref=f4e263]:
+          - generic [ref=f4e264]:
+            - img "Glass Horizon cinematic render" [ref=f4e265]
+            - generic [ref=f4e267]:
+              - generic [ref=f4e268]: 8K RAW
+              - generic [ref=f4e269]: 60FPS
+            - generic [ref=f4e270]:
+              - paragraph [ref=f4e271]: Glass Horizon
+              - paragraph [ref=f4e272]: glass tower skyline at blue hour, slow aerial crane
+          - generic [ref=f4e273]:
+            - generic [ref=f4e274]: 40 credits · 16:9
+            - button "Remix prompt for Glass Horizon" [ref=f4e275]:
+              - generic [ref=f4e276]: Remix Prompt
+        - generic [ref=f4e278]:
+          - generic [ref=f4e279]:
+            - img "Portrait No. 04 cinematic render" [ref=f4e280]
+            - generic [ref=f4e282]: 8K RAW
+            - generic [ref=f4e284]:
+              - paragraph [ref=f4e285]: Portrait No. 04
+              - paragraph [ref=f4e286]: monochrome portrait, rim light, subtle camera push
+          - generic [ref=f4e287]:
+            - generic [ref=f4e288]: 40 credits · 16:9
+            - button "Remix prompt for Portrait No. 04" [ref=f4e289]:
+              - generic [ref=f4e290]: Remix Prompt
+        - generic [ref=f4e292]:
+          - generic [ref=f4e293]:
+            - img "Midnight Orbit cinematic render" [ref=f4e294]
+            - generic [ref=f4e296]: 60FPS
+            - generic [ref=f4e298]:
+              - paragraph [ref=f4e299]: Midnight Orbit
+              - paragraph [ref=f4e300]: astronaut drifting above a black planet, cinematic pan
+          - generic [ref=f4e301]:
+            - generic [ref=f4e302]: 40 credits · 16:9
+            - button "Remix prompt for Midnight Orbit" [ref=f4e303]:
+              - generic [ref=f4e304]: Remix Prompt
+        - generic [ref=f4e306]:
+          - generic [ref=f4e307]:
+            - img "Static Bloom cinematic render" [ref=f4e308]
+            - generic [ref=f4e310]: 8K RAW
+            - generic [ref=f4e312]:
+              - paragraph [ref=f4e313]: Static Bloom
+              - paragraph [ref=f4e314]: white flowers blooming in reverse, macro cinematography
+          - generic [ref=f4e315]:
+            - generic [ref=f4e316]: 40 credits · 16:9
+            - button "Remix prompt for Static Bloom" [ref=f4e317]:
+              - generic [ref=f4e318]: Remix Prompt
+        - generic [ref=f4e320]:
+          - generic [ref=f4e321]:
+            - img "Concrete Poetry cinematic render" [ref=f4e322]
+            - generic [ref=f4e324]: 60FPS
+            - generic [ref=f4e326]:
+              - paragraph [ref=f4e327]: Concrete Poetry
+              - paragraph [ref=f4e328]: brutalist architecture, fog, slow lateral camera move
+          - generic [ref=f4e329]:
+            - generic [ref=f4e330]: 40 credits · 16:9
+            - button "Remix prompt for Concrete Poetry" [ref=f4e331]:
+              - generic [ref=f4e332]: Remix Prompt
+        - generic [ref=f4e334]:
+          - generic [ref=f4e335]:
+            - img "Velvet Void cinematic render" [ref=f4e336]
+            - generic [ref=f4e338]:
+              - generic [ref=f4e339]: 8K RAW
+              - generic [ref=f4e340]: 60FPS
+            - generic [ref=f4e341]:
+              - paragraph [ref=f4e342]: Velvet Void
+              - paragraph [ref=f4e343]: silk fabric suspended in darkness, slow motion
+          - generic [ref=f4e344]:
+            - generic [ref=f4e345]: 40 credits · 16:9
+            - button "Remix prompt for Velvet Void" [ref=f4e346]:
+              - generic [ref=f4e347]: Remix Prompt
+        - generic [ref=f4e349]:
+          - generic [ref=f4e350]:
+            - img "Signal Lost cinematic render" [ref=f4e351]
+            - generic [ref=f4e353]: 8K RAW
+            - generic [ref=f4e355]:
+              - paragraph [ref=f4e356]: Signal Lost
+              - paragraph [ref=f4e357]: abandoned broadcast tower in mist, telephoto push
+          - generic [ref=f4e358]:
+            - generic [ref=f4e359]: 40 credits · 16:9
+            - button "Remix prompt for Signal Lost" [ref=f4e360]:
+              - generic [ref=f4e361]: Remix Prompt
+        - generic [ref=f4e363]:
+          - generic [ref=f4e364]:
+            - img "Chrome Reverie cinematic render" [ref=f4e365]
+            - generic [ref=f4e367]: 60FPS
+            - generic [ref=f4e369]:
+              - paragraph [ref=f4e370]: Chrome Reverie
+              - paragraph [ref=f4e371]: chrome sculpture rotating in a black studio, macro
+          - generic [ref=f4e372]:
+            - generic [ref=f4e373]: 40 credits · 16:9
+            - button "Remix prompt for Chrome Reverie" [ref=f4e374]:
+              - generic [ref=f4e375]: Remix Prompt
+        - generic [ref=f4e377]:
+          - generic [ref=f4e378]:
+            - img "After the Rain cinematic render" [ref=f4e379]
+            - generic [ref=f4e381]:
+              - generic [ref=f4e382]: 8K RAW
+              - generic [ref=f4e383]: 60FPS
+            - generic [ref=f4e384]:
+              - paragraph [ref=f4e385]: After the Rain
+              - paragraph [ref=f4e386]: empty city street after rainfall, reflections, dolly
+          - generic [ref=f4e387]:
+            - generic [ref=f4e388]: 40 credits · 16:9
+            - button "Remix prompt for After the Rain" [ref=f4e389]:
+              - generic [ref=f4e390]: Remix Prompt
+    - generic [ref=f4e392]:
+      - generic [ref=f4e393]:
+        - paragraph [ref=f4e394]: The difference
+        - heading "Drag the line between raw and rendered." [level=2] [ref=f4e395]
+        - paragraph [ref=f4e396]: One pass through BLACK GHOST turns unstable source footage into a directed, finished frame.
+      - generic [ref=f4e398]:
+        - generic [ref=f4e399]:
+          - img "Raw unrendered footage" [ref=f4e400]
+          - img "Finished cinematic render" [ref=f4e402]
+          - generic: ↔
+          - generic: Before
+          - generic: After
+          - generic [ref=f4e403]: Compare raw footage with finished render
+          - slider "Compare raw footage with finished render" [ref=f4e404]: "52"
+        - generic [ref=f4e405]:
+          - generic [ref=f4e406]: Frame 001 · underexposed source
+          - generic [ref=f4e407]: 52% / 100%
+          - generic [ref=f4e408]: Frame 001 · final cinema grade
+    - generic [ref=f4e410]:
+      - generic [ref=f4e411]:
+        - paragraph [ref=f4e412]: Economics of imagination
+        - heading "A studio budget without the studio." [level=2] [ref=f4e413]
+        - paragraph [ref=f4e414]: Move the dial. See what BLACK GHOST saves against a traditional production schedule, using your current plan.
+      - generic [ref=f4e415]:
+        - generic [ref=f4e416]:
+          - generic [ref=f4e417]:
+            - generic [ref=f4e418]:
+              - text: Videos per month
+              - paragraph [ref=f4e419]: "24"
+            - generic [ref=f4e420]: Ghost Starter
+          - slider "Videos per month" [ref=f4e421]: "24"
+          - generic [ref=f4e422]:
+            - generic [ref=f4e423]: 1 video
+            - generic [ref=f4e424]: 200 videos
+          - generic [ref=f4e425]:
+            - generic [ref=f4e426]:
+              - generic [ref=f4e427]: Credits required
+              - generic [ref=f4e428]: "960"
+            - generic [ref=f4e429]:
+              - generic [ref=f4e430]: Included with Ghost Starter
+              - generic [ref=f4e431]: "500"
+            - generic [ref=f4e432]:
+              - generic [ref=f4e433]: Extra credits at $0.03
+              - generic [ref=f4e434]: "460"
+          - paragraph [ref=f4e435]: Upgrade to Ghost Pro to unlock frame-level AI editing.
+        - generic [ref=f4e436]:
+          - generic [ref=f4e437]:
+            - paragraph [ref=f4e438]: Studio spend
+            - paragraph [ref=f4e439]: $44,400
+          - generic [ref=f4e440]:
+            - paragraph [ref=f4e441]: With BLACK GHOST
+            - paragraph [ref=f4e442]: $43
+          - generic [ref=f4e443]:
+            - paragraph [ref=f4e444]: Money saved
+            - paragraph [ref=f4e445]: $44,357
+          - generic [ref=f4e446]:
+            - paragraph [ref=f4e447]: Hours reclaimed
+            - paragraph [ref=f4e448]: 213 h
+          - generic [ref=f4e450]:
+            - paragraph: Average reduction
+            - generic:
+              - paragraph [ref=f4e451]: 100%
+              - paragraph [ref=f4e452]: lower costper finished film
+    - generic [ref=f4e454]:
+      - generic [ref=f4e455]:
+        - paragraph [ref=f4e456]: AI Director Suite
+        - heading "Every tool a director needs. None of the crew." [level=2] [ref=f4e457]
+        - paragraph [ref=f4e458]: Eight connected instruments, one cinematic intent. Choose a tool and keep directing.
+      - generic [ref=f4e459]:
+        - generic [ref=f4e462]:
+          - generic [ref=f4e463]: 01 / 08
+          - heading "Text-to-Video" [level=3] [ref=f4e468]
+          - paragraph [ref=f4e469]: Write a sentence. Watch a directed sequence unfold in cinematic motion.
+          - button "Launch Text-to-Video" [ref=f4e471]:
+            - generic [ref=f4e472]: Launch tool
+        - generic [ref=f4e475]:
+          - generic [ref=f4e476]: 02 / 08
+          - heading "Image-to-Video" [level=3] [ref=f4e483]
+          - paragraph [ref=f4e484]: Bring any still into motion with believable depth and camera logic.
+          - button "Launch Image-to-Video" [ref=f4e486]:
+            - generic [ref=f4e487]: Launch tool
+        - generic [ref=f4e490]:
+          - generic [ref=f4e491]: 03 / 08
+          - heading "AI Video & Image Editing" [level=3] [ref=f4e497]
+          - paragraph [ref=f4e498]: Replace, extend, and refine any frame without leaving the timeline.
+          - generic [ref=f4e499]:
+            - link "Open AI Video & Image Editing" [ref=f4e500]:
+              - /url: /studio/edit
+              - generic [ref=f4e501]: Open Studio
+            - generic [ref=f4e502]: Upgrade to unlock
+        - generic [ref=f4e505]:
+          - generic [ref=f4e506]: 04 / 08
+          - heading "Motion Brush" [level=3] [ref=f4e513]
+          - paragraph [ref=f4e514]: Paint movement into a single object while the rest of the frame holds.
+          - button "Launch Motion Brush" [ref=f4e516]:
+            - generic [ref=f4e517]: Launch tool
+        - generic [ref=f4e520]:
+          - generic [ref=f4e521]: 05 / 08
+          - heading "Camera Path Control" [level=3] [ref=f4e527]
+          - paragraph [ref=f4e528]: Set dolly, orbit, crane, or handheld paths with director-level precision.
+          - button "Launch Camera Path Control" [ref=f4e530]:
+            - generic [ref=f4e531]: Launch tool
+        - generic [ref=f4e534]:
+          - generic [ref=f4e535]: 06 / 08
+          - heading "AI Voice & Foley Sound" [level=3] [ref=f4e539]
+          - paragraph [ref=f4e540]: Score the scene with spatially matched voices, ambience, and impact.
+          - button "Launch AI Voice & Foley Sound" [ref=f4e542]:
+            - generic [ref=f4e543]: Launch tool
+        - generic [ref=f4e546]:
+          - generic [ref=f4e547]: 07 / 08
+          - heading "Character Consistency Lock" [level=3] [ref=f4e559]
+          - paragraph [ref=f4e560]: Keep faces, wardrobes, and identities stable across every shot.
+          - button "Launch Character Consistency Lock" [ref=f4e562]:
+            - generic [ref=f4e563]: Launch tool
+        - generic [ref=f4e566]:
+          - generic [ref=f4e567]: 08 / 08
+          - heading "8K Upscaling" [level=3] [ref=f4e575]
+          - paragraph [ref=f4e576]: Recover detail and finish frames at RAW resolution for the big screen.
+          - button "Launch 8K Upscaling" [ref=f4e578]:
+            - generic [ref=f4e579]: Launch tool
+    - generic [ref=f4e581]:
+      - generic [ref=f4e582]:
+        - generic [ref=f4e583]:
+          - paragraph [ref=f4e584]: Plugins & extensions
+          - heading "A studio that grows with your process." [level=2] [ref=f4e585]
+          - paragraph [ref=f4e586]: Switch extensions on or off instantly. Your choices persist in this browser and apply across the studio.
+        - generic [ref=f4e587]: 4 / 6 active
+      - generic [ref=f4e588]:
+        - generic [ref=f4e590]:
+          - switch "Disable 4K Upscaler" [checked] [ref=f4e599]
+          - heading "4K Upscaler" [level=3] [ref=f4e601]
+          - paragraph [ref=f4e602]: Cinematic detail recovery
+          - generic [ref=f4e604]:
+            - generic [ref=f4e605]: 4k-upscaler
+            - generic [ref=f4e606]: Enabled
+        - generic [ref=f4e608]:
+          - switch "Enable Voice Cloner" [ref=f4e617]
+          - heading "Voice Cloner" [level=3] [ref=f4e619]
+          - paragraph [ref=f4e620]: Match a signature voice
+          - generic [ref=f4e622]:
+            - generic [ref=f4e623]: voice-cloner
+            - generic [ref=f4e624]: Disabled
+        - generic [ref=f4e626]:
+          - switch "Disable Lip-Sync Pro" [checked] [ref=f4e635]
+          - heading "Lip-Sync Pro" [level=3] [ref=f4e637]
+          - paragraph [ref=f4e638]: Frame-accurate dialogue
+          - generic [ref=f4e640]:
+            - generic [ref=f4e641]: lip-sync-pro
+            - generic [ref=f4e642]: Enabled
+        - generic [ref=f4e644]:
+          - switch "Disable Cinema Color Grader" [checked] [ref=f4e653]
+          - heading "Cinema Color Grader" [level=3] [ref=f4e655]
+          - paragraph [ref=f4e656]: Film-stock grade engine
+          - generic [ref=f4e658]:
+            - generic [ref=f4e659]: cinema-color-grader
+            - generic [ref=f4e660]: Enabled
+        - generic [ref=f4e662]:
+          - switch "Enable Object Remover" [ref=f4e671]
+          - heading "Object Remover" [level=3] [ref=f4e673]
+          - paragraph [ref=f4e674]: Clean any frame instantly
+          - generic [ref=f4e676]:
+            - generic [ref=f4e677]: object-remover
+            - generic [ref=f4e678]: Disabled
+        - generic [ref=f4e680]:
+          - switch "Disable Script Writer" [checked] [ref=f4e689]
+          - heading "Script Writer" [level=3] [ref=f4e691]
+          - paragraph [ref=f4e692]: Directorial scene drafting
+          - generic [ref=f4e694]:
+            - generic [ref=f4e695]: script-writer
+            - generic [ref=f4e696]: Enabled
+    - generic [ref=f4e698]:
+      - generic [ref=f4e699]:
+        - generic [ref=f4e700]:
+          - paragraph [ref=f4e701]: Real-time generation feed
+          - heading "The world is rendering. Right now." [level=2] [ref=f4e702]
+          - paragraph [ref=f4e703]: A living ticker of prompts moving through the BLACK GHOST engine across the globe.
+        - generic [ref=f4e704]: Live stream
+      - generic [ref=f4e706]:
+        - generic [ref=f4e708]:
+          - paragraph [ref=f4e709]: Engine pulse
+          - paragraph [ref=f4e710]: "0552"
+          - paragraph [ref=f4e711]: renders completed in the last 60 seconds
+        - generic [ref=f4e713]:
+          - generic [ref=f4e714]:
+            - generic [ref=f4e715]: Latest renders
+            - generic [ref=f4e716]: Mode / time
+          - generic [ref=f4e718]:
+            - generic [ref=f4e720]:
+              - paragraph [ref=f4e721]: Chrome Bloom
+              - paragraph [ref=f4e722]: chrome flower unfurling in a black studio
+            - generic [ref=f4e723]:
+              - paragraph [ref=f4e724]: TEXT-TO-VIDEO
+              - paragraph [ref=f4e725]: 00:10:02
+          - generic [ref=f4e726]:
+            - generic [ref=f4e728]:
+              - paragraph [ref=f4e729]: Obsidian Run
+              - paragraph [ref=f4e730]: runner crossing a rain-soaked rooftop at night
+            - generic [ref=f4e731]:
+              - paragraph [ref=f4e732]: CAMERA PATH
+              - paragraph [ref=f4e733]: 00:11:03
+          - generic [ref=f4e734]:
+            - generic [ref=f4e736]:
+              - paragraph [ref=f4e737]: Glass Meridian
+              - paragraph [ref=f4e738]: glass skyline reflected in still water
+            - generic [ref=f4e739]:
+              - paragraph [ref=f4e740]: 8K RAW
+              - paragraph [ref=f4e741]: 00:12:04
+          - generic [ref=f4e742]:
+            - generic [ref=f4e744]:
+              - paragraph [ref=f4e745]: Silent Signal
+              - paragraph [ref=f4e746]: antenna array in thick fog, slow push in
+            - generic [ref=f4e747]:
+              - paragraph [ref=f4e748]: IMAGE-TO-VIDEO
+              - paragraph [ref=f4e749]: 00:13:05
+    - generic [ref=f4e751]:
+      - generic [ref=f4e752]:
+        - paragraph [ref=f4e753]: Inspiration deck
+        - heading "Prompt library. Directed by masters." [level=2] [ref=f4e754]
+        - paragraph [ref=f4e755]: Start from a proven cinematic direction, then make it unmistakably yours.
+      - group "Filter prompts by category" [ref=f4e756]:
+        - button "All" [pressed] [ref=f4e757]
+        - button "Sci-Fi" [ref=f4e758]
+        - button "Luxury Ads" [ref=f4e759]
+        - button "Anime" [ref=f4e760]
+        - button "Dark Fantasy" [ref=f4e761]
+        - button "Architecture" [ref=f4e762]
+      - generic [ref=f4e763]:
+        - generic [ref=f4e765]:
+          - generic [ref=f4e766]:
+            - img "Orbital Silence inspiration frame" [ref=f4e767]
+            - generic [ref=f4e769]: Sci-Fi
+          - generic [ref=f4e770]:
+            - heading "Orbital Silence" [level=3] [ref=f4e771]
+            - paragraph [ref=f4e772]: A lone astronaut drifting past a monolithic station, volumetric starlight, slow dolly, 8K RAW
+            - 'button "Use prompt: Orbital Silence" [ref=f4e774]':
+              - generic [ref=f4e775]: Use this prompt
+        - generic [ref=f4e777]:
+          - generic [ref=f4e778]:
+            - img "Signal / 2049 inspiration frame" [ref=f4e779]
+            - generic [ref=f4e781]: Sci-Fi
+          - generic [ref=f4e782]:
+            - heading "Signal / 2049" [level=3] [ref=f4e783]
+            - paragraph [ref=f4e784]: A derelict transmitter on a dust planet, sweeping antenna, telephoto push, 60FPS
+            - 'button "Use prompt: Signal / 2049" [ref=f4e786]':
+              - generic [ref=f4e787]: Use this prompt
+        - generic [ref=f4e789]:
+          - generic [ref=f4e790]:
+            - img "Midnight Arrival inspiration frame" [ref=f4e791]
+            - generic [ref=f4e793]: Luxury Ads
+          - generic [ref=f4e794]:
+            - heading "Midnight Arrival" [level=3] [ref=f4e795]
+            - paragraph [ref=f4e796]: A black couture gown catching rim light in a marble hall, slow tracking shot, luxury film grade
+            - 'button "Use prompt: Midnight Arrival" [ref=f4e798]':
+              - generic [ref=f4e799]: Use this prompt
+        - generic [ref=f4e801]:
+          - generic [ref=f4e802]:
+            - img "Chrome Heritage inspiration frame" [ref=f4e803]
+            - generic [ref=f4e805]: Luxury Ads
+          - generic [ref=f4e806]:
+            - heading "Chrome Heritage" [level=3] [ref=f4e807]
+            - paragraph [ref=f4e808]: A vintage silver coupe gliding through a tunnel of light, low camera glide, premium commercial
+            - 'button "Use prompt: Chrome Heritage" [ref=f4e810]':
+              - generic [ref=f4e811]: Use this prompt
+        - generic [ref=f4e813]:
+          - generic [ref=f4e814]:
+            - img "Ink & Velocity inspiration frame" [ref=f4e815]
+            - generic [ref=f4e817]: Anime
+          - generic [ref=f4e818]:
+            - heading "Ink & Velocity" [level=3] [ref=f4e819]
+            - paragraph [ref=f4e820]: Anime courier racing across rooftops at dawn, ink-line detail, dynamic camera whip
+            - 'button "Use prompt: Ink & Velocity" [ref=f4e822]':
+              - generic [ref=f4e823]: Use this prompt
+        - generic [ref=f4e825]:
+          - generic [ref=f4e826]:
+            - img "Quiet Horizon inspiration frame" [ref=f4e827]
+            - generic [ref=f4e829]: Anime
+          - generic [ref=f4e830]:
+            - heading "Quiet Horizon" [level=3] [ref=f4e831]
+            - paragraph [ref=f4e832]: Anime heroine standing before a monochrome sea, drifting clouds, gentle push in
+            - 'button "Use prompt: Quiet Horizon" [ref=f4e834]':
+              - generic [ref=f4e835]: Use this prompt
+        - generic [ref=f4e837]:
+          - generic [ref=f4e838]:
+            - img "The Hollow Crown inspiration frame" [ref=f4e839]
+            - generic [ref=f4e841]: Dark Fantasy
+          - generic [ref=f4e842]:
+            - heading "The Hollow Crown" [level=3] [ref=f4e843]
+            - paragraph [ref=f4e844]: A shadowed king walking through a ruined cathedral, ash falling, gothic cinematic pan
+            - 'button "Use prompt: The Hollow Crown" [ref=f4e846]':
+              - generic [ref=f4e847]: Use this prompt
+        - generic [ref=f4e849]:
+          - generic [ref=f4e850]:
+            - img "Wolves of Fog inspiration frame" [ref=f4e851]
+            - generic [ref=f4e853]: Dark Fantasy
+          - generic [ref=f4e854]:
+            - heading "Wolves of Fog" [level=3] [ref=f4e855]
+            - paragraph [ref=f4e856]: Silhouetted wolves crossing a mist forest, moon shafts, slow handheld pursuit
+            - 'button "Use prompt: Wolves of Fog" [ref=f4e858]':
+              - generic [ref=f4e859]: Use this prompt
+        - generic [ref=f4e861]:
+          - generic [ref=f4e862]:
+            - img "Concrete Cathedral inspiration frame" [ref=f4e863]
+            - generic [ref=f4e865]: Architecture
+          - generic [ref=f4e866]:
+            - heading "Concrete Cathedral" [level=3] [ref=f4e867]
+            - paragraph [ref=f4e868]: Brutalist concrete atrium with a single shaft of light, slow crane descent, 8K RAW
+            - 'button "Use prompt: Concrete Cathedral" [ref=f4e870]':
+              - generic [ref=f4e871]: Use this prompt
+        - generic [ref=f4e873]:
+          - generic [ref=f4e874]:
+            - img "Glass Meridian inspiration frame" [ref=f4e875]
+            - generic [ref=f4e877]: Architecture
+          - generic [ref=f4e878]:
+            - heading "Glass Meridian" [level=3] [ref=f4e879]
+            - paragraph [ref=f4e880]: Mirror-glass tower rising above still water, dawn haze, precise lateral dolly
+            - 'button "Use prompt: Glass Meridian" [ref=f4e882]':
+              - generic [ref=f4e883]: Use this prompt
+    - generic [ref=f4e885]:
+      - generic [ref=f4e886]:
+        - paragraph [ref=f4e887]: Developer infrastructure
+        - heading "Cinema-grade generation, one request away." [level=2] [ref=f4e888]
+        - paragraph [ref=f4e889]: Ship BLACK GHOST into your own product with a small, predictable API and an edge network built for speed.
+      - generic [ref=f4e890]:
+        - generic [ref=f4e891]:
+          - generic [ref=f4e892]:
+            - group "Code language" [ref=f4e893]:
+              - button "curl" [pressed] [ref=f4e894]
+              - button "Node.js" [ref=f4e895]
+              - button "Python" [ref=f4e896]
+            - button "Copy curl code example" [ref=f4e897]: Copy
+          - code [ref=f4e903]: "curl -X POST \"$BLACK_GHOST_BASE_URL/api/generate-video\" \\ -H \"Content-Type: application/json\" \\ -H \"Cookie: bg_session=YOUR_SESSION\" \\ -d '{ \"prompt\": \"a silver coupe crossing rain-soaked asphalt, slow dolly\", \"aspect\": \"16:9\", \"director\": \"cinematic-4k\", \"camera\": \"slow-dolly-in\" }'"
+        - generic [ref=f4e904]:
+          - generic [ref=f4e906]:
+            - generic [ref=f4e907]: Edge latency
+            - paragraph [ref=f4e910]: <18ms
+            - paragraph [ref=f4e911]: Requests are routed to the closest inference edge, so the first frame arrives before your users finish scrolling.
+          - generic [ref=f4e912]:
+            - generic [ref=f4e913]:
+              - heading "REST-first" [level=3] [ref=f4e916]
+              - paragraph [ref=f4e917]: One POST creates a render. Webhooks deliver the result.
+            - generic [ref=f4e918]:
+              - heading "Autoscaled" [level=3] [ref=f4e921]
+              - paragraph [ref=f4e922]: From one test prompt to one million frames, no queue babysitting.
+    - generic [ref=f4e924]:
+      - generic [ref=f4e925]:
+        - paragraph [ref=f4e926]: Comparison matrix
+        - heading "BLACK GHOST vs. The Rest" [level=2] [ref=f4e927]
+        - paragraph [ref=f4e928]: Same brief. Radically different ceiling. Here is what changes when the engine is built for cinema first.
+      - table [ref=f4e930]:
+        - rowgroup [ref=f4e931]:
+          - row [ref=f4e932]:
+            - columnheader "Capability" [ref=f4e933]
+            - columnheader "BLACK GHOST" [ref=f4e934]
+            - columnheader "The Rest" [ref=f4e935]
+        - rowgroup [ref=f4e936]:
+          - row [ref=f4e937]:
+            - rowheader "First frame latency" [ref=f4e938]
+            - cell "<18ms edge" [ref=f4e939]
+            - cell "2–8 seconds" [ref=f4e940]
+          - row [ref=f4e941]:
+            - rowheader "8K RAW output" [ref=f4e942]
+            - cell [ref=f4e943]:
+              - img "Included" [ref=f4e944]
+            - cell [ref=f4e946]:
+              - img "Not included" [ref=f4e947]
+          - row [ref=f4e948]:
+            - rowheader "Native 60FPS renders" [ref=f4e949]
+            - cell [ref=f4e950]:
+              - img "Included" [ref=f4e951]
+            - cell "Add-on" [ref=f4e953]
+          - row [ref=f4e954]:
+            - rowheader "Frame-level AI editing" [ref=f4e955]
+            - cell [ref=f4e956]:
+              - img "Included" [ref=f4e957]
+            - cell [ref=f4e959]:
+              - img "Not included" [ref=f4e960]
+          - row [ref=f4e961]:
+            - rowheader "Character consistency lock" [ref=f4e962]
+            - cell [ref=f4e963]:
+              - img "Included" [ref=f4e964]
+            - cell [ref=f4e966]:
+              - img "Not included" [ref=f4e967]
+          - row [ref=f4e968]:
+            - rowheader "Voice & foley generation" [ref=f4e969]
+            - cell [ref=f4e970]:
+              - img "Included" [ref=f4e971]
+            - cell [ref=f4e973]:
+              - img "Not included" [ref=f4e974]
+          - row [ref=f4e975]:
+            - rowheader "Commercial license" [ref=f4e976]
+            - cell "Included" [ref=f4e977]
+            - cell "Enterprise only" [ref=f4e978]
+          - row [ref=f4e979]:
+            - rowheader "Credit rollover" [ref=f4e980]
+            - cell [ref=f4e981]:
+              - img "Included" [ref=f4e982]
+            - cell [ref=f4e984]:
+              - img "Not included" [ref=f4e985]
+          - row [ref=f4e986]:
+            - rowheader "Developer API access" [ref=f4e987]
+            - cell "Enterprise" [ref=f4e988]
+            - cell "Waitlist" [ref=f4e989]
+    - generic [ref=f4e991]:
+      - generic [ref=f4e992]:
+        - generic [ref=f4e993]:
+          - paragraph [ref=f4e994]: Creator wall of love
+          - heading "Loved by people who care about the frame." [level=2] [ref=f4e995]
+          - paragraph [ref=f4e996]: Directors, studios, brands, and indie makers keep shipping with BLACK GHOST.
+        - button "Open the rating dialog" [ref=f4e997]:
+          - generic [ref=f4e998]: Leave a review
+      - generic [ref=f4e999]:
+        - generic [ref=f4e1002]:
+          - paragraph [ref=f4e1003]: ★★★★★
+          - blockquote [ref=f4e1004]: “We replaced a six-person edit suite with one prompt bar and shipped the campaign in a day.”
+          - generic [ref=f4e1006]:
+            - generic [ref=f4e1007]: MV
+            - generic [ref=f4e1008]:
+              - paragraph [ref=f4e1009]: Mara Voss
+              - paragraph [ref=f4e1010]: Creative Director, AURUM FILMS
+        - generic [ref=f4e1013]:
+          - paragraph [ref=f4e1014]: ★★★★★
+          - blockquote [ref=f4e1015]: “The consistency lock is the first thing that has ever made an AI sequence feel like a real shoot.”
+          - generic [ref=f4e1017]:
+            - generic [ref=f4e1018]: IR
+            - generic [ref=f4e1019]:
+              - paragraph [ref=f4e1020]: Ilias Ren
+              - paragraph [ref=f4e1021]: Filmmaker, NOIR HOUSE
+        - generic [ref=f4e1024]:
+          - paragraph [ref=f4e1025]: ★★★★★
+          - blockquote [ref=f4e1026]: “Our team renders more variations before lunch than we used to brief in a week.”
+          - generic [ref=f4e1028]:
+            - generic [ref=f4e1029]: NC
+            - generic [ref=f4e1030]:
+              - paragraph [ref=f4e1031]: Nia Calder
+              - paragraph [ref=f4e1032]: Head of Production, VANTAGE
+        - generic [ref=f4e1035]:
+          - paragraph [ref=f4e1036]: ★★★★★
+          - blockquote [ref=f4e1037]: “It feels less like a generator and more like a director who never sleeps.”
+          - generic [ref=f4e1039]:
+            - generic [ref=f4e1040]: TM
+            - generic [ref=f4e1041]:
+              - paragraph [ref=f4e1042]: Theo Marchetti
+              - paragraph [ref=f4e1043]: Founder, ATELIER 09
+        - generic [ref=f4e1046]:
+          - paragraph [ref=f4e1047]: ★★★★★
+          - blockquote [ref=f4e1048]: “The 8K RAW finish survived a theatrical delivery review without a single note.”
+          - generic [ref=f4e1050]:
+            - generic [ref=f4e1051]: SE
+            - generic [ref=f4e1052]:
+              - paragraph [ref=f4e1053]: Sora Ellison
+              - paragraph [ref=f4e1054]: Post Supervisor, MONOLITH STUDIO
+        - generic [ref=f4e1057]:
+          - paragraph [ref=f4e1058]: ★★★★★
+          - blockquote [ref=f4e1059]: “I wrote the scene, the camera path, and the foley in one sitting. That should not be possible.”
+          - generic [ref=f4e1061]:
+            - generic [ref=f4e1062]: AV
+            - generic [ref=f4e1063]:
+              - paragraph [ref=f4e1064]: Adrian Vale
+              - paragraph [ref=f4e1065]: Independent Creator
+    - generic [ref=f4e1067]:
+      - generic [ref=f4e1068]:
+        - paragraph [ref=f4e1069]: Membership
+        - heading "Choose your level of obsession." [level=2] [ref=f4e1070]
+        - paragraph [ref=f4e1071]: Start free with 100 credits. Upgrade instantly for unlimited cinematic freedom.
+      - generic [ref=f4e1073]:
+        - button "monthly" [pressed] [ref=f4e1074]
+        - button "yearlysave 20%" [ref=f4e1075]
+      - generic [ref=f4e1076]:
+        - generic [ref=f4e1079]:
+          - generic [ref=f4e1081]:
+            - heading "Ghost Starter" [level=3] [ref=f4e1082]
+            - paragraph [ref=f4e1083]: For the first spark of an idea.
+          - generic [ref=f4e1084]:
+            - generic [ref=f4e1085]: $29
+            - generic [ref=f4e1086]: /mo
+          - generic [ref=f4e1087]: 500 credits
+          - paragraph [ref=f4e1091]: billed monthly
+          - list [ref=f4e1093]:
+            - listitem [ref=f4e1094]: 500 credits
+            - listitem [ref=f4e1097]: Standard generation queue
+            - listitem [ref=f4e1100]: HD downloads
+            - listitem [ref=f4e1103]: Full commercial license
+          - button "Choose Starter" [ref=f4e1106]
+        - generic [ref=f4e1110]:
+          - generic [ref=f4e1112]:
+            - heading "Ghost Creator" [level=3] [ref=f4e1113]
+            - paragraph [ref=f4e1114]: For creators shipping every week.
+          - generic [ref=f4e1115]:
+            - generic [ref=f4e1116]: $49
+            - generic [ref=f4e1117]: /mo
+          - generic [ref=f4e1118]: 1,100 credits
+          - paragraph [ref=f4e1122]: billed monthly
+          - list [ref=f4e1124]:
+            - listitem [ref=f4e1125]: 1,100 credits
+            - listitem [ref=f4e1128]: Priority generation queue
+            - listitem [ref=f4e1131]: Director presets
+            - listitem [ref=f4e1134]: Full commercial license
+          - button "Choose Creator" [ref=f4e1137]
+        - generic [ref=f4e1141]:
+          - generic [ref=f4e1142]:
+            - generic [ref=f4e1143]:
+              - heading "Ghost Pro" [level=3] [ref=f4e1144]
+              - paragraph [ref=f4e1145]: For studios with a pulse.
+            - generic [ref=f4e1146]: Most Popular
+          - generic [ref=f4e1147]:
+            - generic [ref=f4e1148]: $99
+            - generic [ref=f4e1149]: /mo
+          - generic [ref=f4e1150]: 2,500 credits
+          - paragraph [ref=f4e1154]: billed monthly
+          - list [ref=f4e1156]:
+            - listitem [ref=f4e1157]: 2,500 credits
+            - listitem [ref=f4e1160]: AI Video & Image Editing
+            - listitem [ref=f4e1163]: Highest priority queue
+            - listitem [ref=f4e1166]: Full commercial license
+          - button "Choose Pro" [ref=f4e1169]
+        - generic [ref=f4e1173]:
+          - generic [ref=f4e1175]:
+            - heading "Ghost Studio" [level=3] [ref=f4e1176]
+            - paragraph [ref=f4e1177]: For teams building worlds.
+          - generic [ref=f4e1178]:
+            - generic [ref=f4e1179]: $149
+            - generic [ref=f4e1180]: /mo
+          - generic [ref=f4e1181]: 4,200 credits
+          - paragraph [ref=f4e1185]: billed monthly
+          - list [ref=f4e1187]:
+            - listitem [ref=f4e1188]: 4,200 credits
+            - listitem [ref=f4e1191]: AI Editing + 8K RAW
+            - listitem [ref=f4e1194]: Team workspace ready
+            - listitem [ref=f4e1197]: Batch generation
+          - button "Choose Studio" [ref=f4e1200]
+        - generic [ref=f4e1204]:
+          - generic [ref=f4e1206]:
+            - heading "Ghost Enterprise" [level=3] [ref=f4e1207]
+            - paragraph [ref=f4e1208]: For limitless cinematic output.
+          - generic [ref=f4e1209]:
+            - generic [ref=f4e1210]: $399
+            - generic [ref=f4e1211]: /mo
+          - generic [ref=f4e1212]: 12,500 credits
+          - paragraph [ref=f4e1216]: billed monthly
+          - list [ref=f4e1218]:
+            - listitem [ref=f4e1219]: 12,500 credits
+            - listitem [ref=f4e1222]: Unlimited AI Editing
+            - listitem [ref=f4e1225]: API Access
+            - listitem [ref=f4e1228]: Dedicated capacity
+          - button "Choose Enterprise" [ref=f4e1231]
+    - generic [ref=f4e1234]:
+      - generic [ref=f4e1235]:
+        - paragraph [ref=f4e1236]: Frequently asked
+        - heading "Questions, answered." [level=2] [ref=f4e1237]
+        - paragraph [ref=f4e1238]: Everything you need before you direct your first frame.
+      - generic [ref=f4e1239]:
+        - generic [ref=f4e1240]:
+          - heading [level=3] [ref=f4e1241]:
+            - button "What can I create with free credits?" [expanded] [ref=f4e1242]
+          - region "What can I create with free credits?" [ref=f4e1247]:
+            - paragraph [ref=f4e1248]: Every new account starts with 100 credits. An image costs 5 credits, a video costs 40, and an edit costs 15, so you can explore the full directing workflow immediately.
+        - heading [level=3] [ref=f4e1250]:
+          - button "Do I need a powerful computer?" [ref=f4e1251]
+        - heading [level=3] [ref=f4e1257]:
+          - button "Can I use the output commercially?" [ref=f4e1258]
+        - heading [level=3] [ref=f4e1264]:
+          - button "Which plan unlocks AI editing?" [ref=f4e1265]
+        - heading [level=3] [ref=f4e1271]:
+          - button "What is 8K RAW output?" [ref=f4e1272]
+        - heading [level=3] [ref=f4e1278]:
+          - button "How does the plugin marketplace work?" [ref=f4e1279]
+        - heading [level=3] [ref=f4e1285]:
+          - button "Is there an API for my own product?" [ref=f4e1286]
+        - heading [level=3] [ref=f4e1292]:
+          - button "What if my render fails?" [ref=f4e1293]
+    - generic [ref=f4e1299]:
+      - generic [ref=f4e1301]:
+        - paragraph [ref=f4e1302]: The next frame is yours
+        - heading "Open the studio." [level=2] [ref=f4e1303]
+        - paragraph [ref=f4e1304]: Your credits are waiting. No setup, no hardware, no compromise.
+        - generic [ref=f4e1305]:
+          - link "Enter BLACK GHOST Studio" [ref=f4e1306]:
+            - /url: /studio
+          - button "Create a free account" [ref=f4e1311]:
+            - generic [ref=f4e1312]: Create free account
+        - button "Or speak with the AI Director" [ref=f4e1313]
+      - generic "System status" [ref=f4e1314]:
+        - generic [ref=f4e1315]: All Systems Operational
+        - generic [ref=f4e1318]:
+          - generic [ref=f4e1319]: EDGE 16MS
+          - generic [ref=f4e1320]: UPTIME 99.99%
+          - generic [ref=f4e1321]: UTC --:--:--
+      - generic [ref=f4e1322]:
+        - generic [ref=f4e1323]:
+          - link "BLACK GHOST home" [ref=f4e1324]:
+            - /url: /
+            - generic [ref=f4e1327]: BLACK GHOST
+          - paragraph [ref=f4e1328]: Directed by imagination. Rendered in the dark. A cinema engine for people who refuse the ordinary.
+        - generic [ref=f4e1329]:
+          - heading "Create" [level=3] [ref=f4e1330]
+          - list [ref=f4e1331]:
+            - listitem [ref=f4e1332]:
+              - link "Studio" [ref=f4e1333]:
+                - /url: /studio
+            - listitem [ref=f4e1334]:
+              - link "AI Editor" [ref=f4e1335]:
+                - /url: /studio/edit
+            - listitem [ref=f4e1336]:
+              - link "Prompt Library" [ref=f4e1337]:
+                - /url: /#prompts
+            - listitem [ref=f4e1338]:
+              - link "Plugins" [ref=f4e1339]:
+                - /url: /#plugins
+        - generic [ref=f4e1340]:
+          - heading "Explore" [level=3] [ref=f4e1341]
+          - list [ref=f4e1342]:
+            - listitem [ref=f4e1343]:
+              - link "Showcase" [ref=f4e1344]:
+                - /url: /#showcase
+            - listitem [ref=f4e1345]:
+              - link "Director Suite" [ref=f4e1346]:
+                - /url: /#director-suite
+            - listitem [ref=f4e1347]:
+              - link "Pricing" [ref=f4e1348]:
+                - /url: /#pricing
+            - listitem [ref=f4e1349]:
+              - link "Developers" [ref=f4e1350]:
+                - /url: /#developers
+        - generic [ref=f4e1351]:
+          - heading "Company" [level=3] [ref=f4e1352]
+          - list [ref=f4e1353]:
+            - listitem [ref=f4e1354]:
+              - link "FAQ" [ref=f4e1355]:
+                - /url: /#faq
+            - listitem [ref=f4e1356]:
+              - link "Creator Stories" [ref=f4e1357]:
+                - /url: /#showcase
+            - listitem [ref=f4e1358]:
+              - link "Status" [ref=f4e1359]:
+                - /url: /#status
+            - listitem [ref=f4e1360]:
+              - link "Get Started" [ref=f4e1361]:
+                - /url: /studio
+      - generic [ref=f4e1362]:
+        - paragraph [ref=f4e1363]: BLACK GHOST
+        - paragraph [ref=f4e1364]: © 2026 BLACK GHOST · Every frame is a choice
+    - generic [ref=f4e1366]:
+      - generic [ref=f4e1367]: BLACK GHOST
+      - paragraph [ref=f4e1371]: Directed by imagination. Rendered in the dark.
+      - generic [ref=f4e1372]:
+        - link "Studio" [ref=f4e1373]:
+          - /url: /studio
+        - link "Pricing" [ref=f4e1374]:
+          - /url: /#pricing

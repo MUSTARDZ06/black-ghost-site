@@ -1,0 +1,3 @@
+Hello from opencode.
+This file was written on your PC.
+Date: 2026-11-24

@@ -1,0 +1,108 @@
+- generic [active] [ref=f3e1]:
+  - main [ref=f3e2]:
+    - generic [ref=f3e4]:
+      - link "BLACK GHOST home" [ref=f3e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f3e9]: BLACK GHOST
+      - navigation [ref=f3e10]:
+        - link "Studio" [ref=f3e11] [cursor=pointer]:
+          - /url: /studio
+        - link "Showcase" [ref=f3e12] [cursor=pointer]:
+          - /url: /#showcase
+        - link "Pricing" [ref=f3e13] [cursor=pointer]:
+          - /url: /#pricing
+      - generic [ref=f3e14]:
+        - generic [ref=f3e15]:
+          - generic [ref=f3e17]: 1,595
+          - generic [ref=f3e18]: credits
+        - button "Sign In" [ref=f3e20] [cursor=pointer]
+        - link "Get Started" [ref=f3e23] [cursor=pointer]:
+          - /url: /studio
+    - generic [ref=f3e25]:
+      - generic [ref=f3e26]:
+        - generic [ref=f3e27]:
+          - paragraph [ref=f3e28]: The studio
+          - heading "Direct the impossible." [level=1] [ref=f3e29]
+          - paragraph [ref=f3e30]: Every generation is enhanced, directed, and saved to your private gallery.
+        - generic [ref=f3e31]:
+          - generic [ref=f3e32]:
+            - paragraph [ref=f3e33]: Available
+            - paragraph [ref=f3e34]: 1,595
+          - generic [ref=f3e36]:
+            - paragraph [ref=f3e37]: This render
+            - paragraph [ref=f3e38]: 50 credits
+      - generic [ref=f3e39]:
+        - generic [ref=f3e40]:
+          - generic [ref=f3e41]:
+            - paragraph [ref=f3e42]: Generation mode
+            - generic [ref=f3e43]:
+              - button "Text-to-Video" [ref=f3e44] [cursor=pointer]
+              - button "Image-to-Video" [ref=f3e47] [cursor=pointer]
+              - button "Text-to-Image" [ref=f3e53] [cursor=pointer]
+          - generic [ref=f3e58]:
+            - paragraph [ref=f3e59]: Director preset
+            - generic [ref=f3e60]:
+              - button "Cinematic 4K" [ref=f3e61] [cursor=pointer]
+              - button "Dark Fantasy" [ref=f3e62] [cursor=pointer]
+              - button "Anime & 3D" [ref=f3e63] [cursor=pointer]
+              - button "Documentary" [ref=f3e64] [cursor=pointer]
+              - button "Commercial Ad" [ref=f3e65] [cursor=pointer]
+          - generic [ref=f3e66]:
+            - generic [ref=f3e67]:
+              - paragraph [ref=f3e68]: Aspect
+              - generic [ref=f3e69]:
+                - button "16:9" [ref=f3e70] [cursor=pointer]
+                - button "9:16" [ref=f3e71] [cursor=pointer]
+                - button "1:1" [ref=f3e72] [cursor=pointer]
+            - generic [ref=f3e73]:
+              - paragraph [ref=f3e74]: Camera
+              - combobox [ref=f3e75]:
+                - option "Slow Dolly In" [selected]
+                - option "Orbit"
+                - option "Drone Pan"
+                - option "Static Tripod"
+          - generic [ref=f3e76]:
+            - generic [ref=f3e77]:
+              - paragraph [ref=f3e78]: Your direction
+              - generic [ref=f3e79]: auto-enhanced
+            - generic [ref=f3e80]:
+              - textbox "A ghost drifting through a rain-soaked neon alley, slow dolly in..." [ref=f3e81]
+              - button "Voice input" [ref=f3e82] [cursor=pointer]
+            - button "Preview cinematic enhancement" [ref=f3e86] [cursor=pointer]
+          - button "Generate Video" [ref=f3e91] [cursor=pointer]
+        - generic [ref=f3e97]:
+          - generic [ref=f3e98]:
+            - generic [ref=f3e99]:
+              - paragraph [ref=f3e100]: Rendered output
+              - button "Download HD" [ref=f3e117] [cursor=pointer]
+            - generic [ref=f3e101]:
+              - generic [ref=f3e121]:
+                - generic [ref=f3e122]: Motion render · pollinations-keyframes
+                - generic [ref=f3e126]:
+                  - button "Pause cinematic" [ref=f3e127] [cursor=pointer]
+                  - button "Enable ambient audio" [ref=f3e131] [cursor=pointer]
+                  - button "Rendering..." [disabled] [ref=f3e169]
+                  - generic [ref=f3e170]: Rendering your cinematic WebM...
+              - generic [ref=f3e140]:
+                - paragraph [ref=f3e141]: a solitary figure in a long coat standing under a single streetlight in the rain, wet reflections, 35mm anamorphic lens, monochrome
+                - generic [ref=f3e142]:
+                  - generic [ref=f3e143]: Cinematic 4K
+                  - generic [ref=f3e144]: ·
+                  - generic [ref=f3e145]: Slow Dolly In
+                  - generic [ref=f3e146]: ·
+                  - generic [ref=f3e147]: 16:9
+                  - generic [ref=f3e148]: ·
+                  - generic [ref=f3e149]: pollinations-keyframes:cinematic-motion-renderer
+          - generic [ref=f3e112]:
+            - generic [ref=f3e113]:
+              - paragraph [ref=f3e114]: Your gallery
+              - generic [ref=f3e115]: 2 saved frames
+            - generic [ref=f3e150]:
+              - button "video a solitary figure in a long coat standing under a single streetlight in the rain, wet reflections, 35mm anamorphic lens, monochrome" [ref=f3e151] [cursor=pointer]:
+                - generic [ref=f3e152]: video
+                - paragraph [ref=f3e154]: a solitary figure in a long coat standing under a single streetlight in the rain, wet reflections, 35mm anamorphic lens, monochrome
+              - button "image a solitary figure in a long coat standing under a single streetlight in the rain, wet reflections, 35mm anamorphic lens, monochrome" [ref=f3e155] [cursor=pointer]:
+                - generic [ref=f3e156]: image
+                - paragraph [ref=f3e158]: a solitary figure in a long coat standing under a single streetlight in the rain, wet reflections, 35mm anamorphic lens, monochrome
+  - button "Open Next.js Dev Tools" [ref=f3e164] [cursor=pointer]
+  - alert [ref=f3e168]

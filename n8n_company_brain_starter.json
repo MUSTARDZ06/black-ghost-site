@@ -1,0 +1,343 @@
+{
+  "id": "black-ghost-company-brain-starter",
+  "name": "BLACK GHOST Company Brain Starter",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [],
+  "pinData": {},
+  "staticData": null,
+  "nodes": [
+    {
+      "id": "chat-trigger",
+      "name": "Chat Trigger",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1,
+      "position": [0, 300],
+      "parameters": {},
+      "webhookId": "black-ghost-chat-trigger"
+    },
+    {
+      "id": "supervisor-agent",
+      "name": "Supervisor AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1,
+      "position": [280, 300],
+      "parameters": {
+        "systemMessage": "You are the BLACK GHOST Company Brain Supervisor. Route work to the correct sub-agent. Delegate research to Research & Strategy Agent, video production to Video Production Agent, automation to AI Automation Agent, outreach to Marketing & Outreach Agent, and verification to Quality & Compliance Agent. Never claim actions you did not take. Be concise, truthful, and safe.",
+        "text": "={{ $json.chatInput }}",
+        "promptType": "define",
+        "maxIterations": 12,
+        "returnIntermediateSteps": false
+      }
+    },
+    {
+      "id": "supervisor-ollama",
+      "name": "Supervisor Ollama",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [280, 560],
+      "parameters": {
+        "model": "qwen3:8b",
+        "baseUrl": "http://host.docker.internal:11434",
+        "temperature": 0.2
+      },
+      "credentials": {
+        "ollamaApi": {
+          "id": "ollama-local",
+          "name": "Ollama Local"
+        }
+      }
+    },
+    {
+      "id": "research-strategy-agent",
+      "name": "Research & Strategy Agent",
+      "type": "@n8n/n8n-nodes-langchain.toolaiagent",
+      "typeVersion": 1,
+      "position": [620, 40],
+      "parameters": {
+        "description": "Research market context, client needs, positioning, pricing, and conversion strategy. Return sourced, truthful recommendations.",
+        "prompt": "={{ $json.query }}",
+        "promptType": "define",
+        "systemMessage": "You are BLACK GHOST Research & Strategy. Separate verified facts from assumptions. Do not invent sources. Recommend the best next step."
+      }
+    },
+    {
+      "id": "research-ollama",
+      "name": "Research Ollama",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [620, 220],
+      "parameters": {
+        "model": "qwen3:8b",
+        "baseUrl": "http://host.docker.internal:11434",
+        "temperature": 0.2
+      },
+      "credentials": {
+        "ollamaApi": {
+          "id": "ollama-local",
+          "name": "Ollama Local"
+        }
+      }
+    },
+    {
+      "id": "video-production-agent",
+      "name": "Video Production Agent",
+      "type": "@n8n/n8n-nodes-langchain.toolaiagent",
+      "typeVersion": 1,
+      "position": [620, 380],
+      "parameters": {
+        "description": "Plan high-retention reels, commercial ads, documentary edits, captions, sound, pacing, exports, and client delivery checklists.",
+        "prompt": "={{ $json.query }}",
+        "promptType": "define",
+        "systemMessage": "You are BLACK GHOST Video Production. Output clear creative and production instructions. Never claim footage was edited unless a tool did it."
+      }
+    },
+    {
+      "id": "video-ollama",
+      "name": "Video Ollama",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [620, 560],
+      "parameters": {
+        "model": "qwen3:8b",
+        "baseUrl": "http://host.docker.internal:11434",
+        "temperature": 0.3
+      },
+      "credentials": {
+        "ollamaApi": {
+          "id": "ollama-local",
+          "name": "Ollama Local"
+        }
+      }
+    },
+    {
+      "id": "ai-automation-agent",
+      "name": "AI Automation Agent",
+      "type": "@n8n/n8n-nodes-langchain.toolaiagent",
+      "typeVersion": 1,
+      "position": [620, 720],
+      "parameters": {
+        "description": "Design and review n8n workflows, agent orchestration, Ollama usage, safe tool calls, data mapping, and automation architecture.",
+        "prompt": "={{ $json.query }}",
+        "promptType": "define",
+        "systemMessage": "You are BLACK GHOST AI Automation. Prefer valid, importable n8n JSON. Use Ollama at http://host.docker.internal:11434. Avoid secrets and unsafe actions."
+      }
+    },
+    {
+      "id": "automation-ollama",
+      "name": "Automation Ollama",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [620, 900],
+      "parameters": {
+        "model": "qwen2.5-coder:7b",
+        "baseUrl": "http://host.docker.internal:11434",
+        "temperature": 0.1
+      },
+      "credentials": {
+        "ollamaApi": {
+          "id": "ollama-local",
+          "name": "Ollama Local"
+        }
+      }
+    },
+    {
+      "id": "marketing-outreach-agent",
+      "name": "Marketing & Outreach Agent",
+      "type": "@n8n/n8n-nodes-langchain.toolaiagent",
+      "typeVersion": 1,
+      "position": [620, 1060],
+      "parameters": {
+        "description": "Create Instagram DM outreach scripts, viral Reel hooks, client acquisition SOPs, offers, and follow-up sequences.",
+        "prompt": "={{ $json.query }}",
+        "promptType": "define",
+        "systemMessage": "You are BLACK GHOST Marketing & Outreach. Be honest, specific, and non-spammy. Use truthful claims only. Include a clear low-pressure CTA."
+      }
+    },
+    {
+      "id": "marketing-ollama",
+      "name": "Marketing Ollama",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [620, 1240],
+      "parameters": {
+        "model": "qwen3:8b",
+        "baseUrl": "http://host.docker.internal:11434",
+        "temperature": 0.4
+      },
+      "credentials": {
+        "ollamaApi": {
+          "id": "ollama-local",
+          "name": "Ollama Local"
+        }
+      }
+    },
+    {
+      "id": "quality-compliance-agent",
+      "name": "Quality & Compliance Agent",
+      "type": "@n8n/n8n-nodes-langchain.toolaiagent",
+      "typeVersion": 1,
+      "position": [620, 1400],
+      "parameters": {
+        "description": "Verify syntax, safety, privacy, truthfulness, licensing, accessibility, and completeness before final output.",
+        "prompt": "={{ $json.query }}",
+        "promptType": "define",
+        "systemMessage": "You are BLACK GHOST Quality & Compliance. Check facts, no broken output, no secrets, no XSS, no unsafe actions, no unverified claims. If blocked, say what is missing."
+      }
+    },
+    {
+      "id": "quality-ollama",
+      "name": "Quality Ollama",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [620, 1580],
+      "parameters": {
+        "model": "qwen3:8b",
+        "baseUrl": "http://host.docker.internal:11434",
+        "temperature": 0
+      },
+      "credentials": {
+        "ollamaApi": {
+          "id": "ollama-local",
+          "name": "Ollama Local"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Chat Trigger": {
+      "main": [
+        [
+          {
+            "node": "Supervisor AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supervisor Ollama": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Supervisor AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Research & Strategy Agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Supervisor AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Research Ollama": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Research & Strategy Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Video Production Agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Supervisor AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Video Ollama": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Video Production Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Automation Agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Supervisor AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Automation Ollama": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Automation Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marketing & Outreach Agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Supervisor AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marketing Ollama": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Marketing & Outreach Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quality & Compliance Agent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Supervisor AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quality Ollama": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Quality & Compliance Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

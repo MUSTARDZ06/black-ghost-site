@@ -1,0 +1,136 @@
+- generic [active] [ref=f3e1]:
+  - complementary "Workspace navigation" [ref=f3e2]:
+    - generic [ref=f3e3]:
+      - link "BLACK GHOST home" [ref=f3e4]:
+        - /url: /
+      - button "Collapse sidebar" [expanded] [ref=f3e10]
+    - button "New Creation" [ref=f3e13]
+    - navigation "Primary navigation" [ref=f3e18]:
+      - link "Home / Explore" [ref=f3e19]:
+        - /url: /
+      - link "AI Video & Image Studio" [ref=f3e25]:
+        - /url: /studio
+      - link "AI Video & Image Editor" [ref=f3e33]:
+        - /url: /studio/edit
+        - generic [ref=f3e39]: PRO
+        - generic: AI Video & Image Editor · PRO
+      - button "Plugins & Extensions" [ref=f3e40]
+      - button "Creations Vault & History" [ref=f3e46]
+      - button "Rate BLACK GHOST" [ref=f3e53]
+      - button "AI Support & Prompt Troubleshooter" [ref=f3e58]
+    - generic [ref=f3e64]:
+      - link "Billing & Subscription" [ref=f3e65]:
+        - /url: /billing
+      - button "Settings" [ref=f3e71]
+  - main [ref=f3e78]:
+    - generic [ref=f3e80]:
+      - link "BLACK GHOST home" [ref=f3e81]:
+        - /url: /
+        - generic [ref=f3e85]: BLACK GHOST
+      - navigation [ref=f3e86]:
+        - link "Studio" [ref=f3e87]:
+          - /url: /studio
+        - link "Editor" [ref=f3e88]:
+          - /url: /studio/edit
+        - link "Cursors" [ref=f3e89]:
+          - /url: /cursors
+        - link "Pricing" [ref=f3e90]:
+          - /url: /#pricing
+      - generic [ref=f3e91]:
+        - textbox "Search BLACK GHOST" [ref=f3e92]:
+          - /placeholder: We can do what the blue genie can't do
+        - button "Plugins" [ref=f3e94]
+      - generic [ref=f3e99]:
+        - button "AI support" [ref=f3e100]
+        - generic [ref=f3e108]:
+          - generic [ref=f3e110]: "100"
+          - generic [ref=f3e111]: credits
+        - button "Ghost" [ref=f3e113]
+        - link "Launch Studio" [ref=f3e116]:
+          - /url: /studio
+    - generic [ref=f3e118]:
+      - paragraph [ref=f3e119]: BLACK GHOST / CURSOR PACK
+      - heading "Ten cursors. One sharp workflow." [level=1] [ref=f3e120]
+      - paragraph [ref=f3e121]: Hover any card to try the cursor. Copy the CSS snippet into your own project, or use the matching class on this site.
+      - generic [ref=f3e122]:
+        - generic [ref=f3e123]:
+          - generic [ref=f3e124]:
+            - generic [ref=f3e125]:
+              - heading "Arrow" [level=2] [ref=f3e126]
+              - paragraph [ref=f3e127]: Everyday navigation
+            - generic [ref=f3e128]: arrow.svg
+          - generic [ref=f3e129]: Hover here to try
+          - code [ref=f3e130]: "cursor: url(\"/cursors/arrow.svg\") 5 3, auto;"
+        - generic [ref=f3e131]:
+          - generic [ref=f3e132]:
+            - generic [ref=f3e133]:
+              - heading "Pointer" [level=2] [ref=f3e134]
+              - paragraph [ref=f3e135]: Links and buttons
+            - generic [ref=f3e136]: pointer.svg
+          - generic [ref=f3e137]: Hover here to try
+          - code [ref=f3e138]: "cursor: url(\"/cursors/pointer.svg\") 14 3, pointer;"
+        - generic [ref=f3e139]:
+          - generic [ref=f3e140]:
+            - generic [ref=f3e141]:
+              - heading "Text" [level=2] [ref=f3e142]
+              - paragraph [ref=f3e143]: Writing and editing
+            - generic [ref=f3e144]: text.svg
+          - generic [ref=f3e145]: Hover here to try
+          - code [ref=f3e146]: "cursor: url(\"/cursors/text.svg\") 16 8, text;"
+        - generic [ref=f3e147]:
+          - generic [ref=f3e148]:
+            - generic [ref=f3e149]:
+              - heading "Grab" [level=2] [ref=f3e150]
+              - paragraph [ref=f3e151]: Dragging and panning
+            - generic [ref=f3e152]: grab.svg
+          - generic [ref=f3e153]: Hover here to try
+          - code [ref=f3e154]: "cursor: url(\"/cursors/grab.svg\") 16 8, grab;"
+        - generic [ref=f3e155]:
+          - generic [ref=f3e156]:
+            - generic [ref=f3e157]:
+              - heading "Gripping" [level=2] [ref=f3e158]
+              - paragraph [ref=f3e159]: While dragging
+            - generic [ref=f3e160]: gripping.svg
+          - generic [ref=f3e161]: Hover here to try
+          - code [ref=f3e162]: "cursor: url(\"/cursors/gripping.svg\") 16 8, grabbing;"
+        - generic [ref=f3e163]:
+          - generic [ref=f3e164]:
+            - generic [ref=f3e165]:
+              - heading "Crosshair" [level=2] [ref=f3e166]
+              - paragraph [ref=f3e167]: Precision selection
+            - generic [ref=f3e168]: crosshair.svg
+          - generic [ref=f3e169]: Hover here to try
+          - code [ref=f3e170]: "cursor: url(\"/cursors/crosshair.svg\") 16 16, crosshair;"
+        - generic [ref=f3e171]:
+          - generic [ref=f3e172]:
+            - generic [ref=f3e173]:
+              - heading "Pen" [level=2] [ref=f3e174]
+              - paragraph [ref=f3e175]: Annotation and editing
+            - generic [ref=f3e176]: pen.svg
+          - generic [ref=f3e177]: Hover here to try
+          - code [ref=f3e178]: "cursor: url(\"/cursors/pen.svg\") 8 24, crosshair;"
+        - generic [ref=f3e179]:
+          - generic [ref=f3e180]:
+            - generic [ref=f3e181]:
+              - heading "Zoom" [level=2] [ref=f3e182]
+              - paragraph [ref=f3e183]: Inspecting detail
+            - generic [ref=f3e184]: zoom.svg
+          - generic [ref=f3e185]: Hover here to try
+          - code [ref=f3e186]: "cursor: url(\"/cursors/zoom.svg\") 13 13, zoom-in;"
+        - generic [ref=f3e187]:
+          - generic [ref=f3e188]:
+            - generic [ref=f3e189]:
+              - heading "Wait" [level=2] [ref=f3e190]
+              - paragraph [ref=f3e191]: Loading states
+            - generic [ref=f3e192]: wait.svg
+          - generic [ref=f3e193]: Hover here to try
+          - code [ref=f3e194]: "cursor: url(\"/cursors/wait.svg\") 16 16, wait;"
+        - generic [ref=f3e195]:
+          - generic [ref=f3e196]:
+            - generic [ref=f3e197]:
+              - heading "Ghost" [level=2] [ref=f3e198]
+              - paragraph [ref=f3e199]: Signature BLACK GHOST
+            - generic [ref=f3e200]: ghost.svg
+          - generic [ref=f3e201]: Hover here to try
+          - code [ref=f3e202]: "cursor: url(\"/cursors/ghost.svg\") 16 8, pointer;"
+  - alert [ref=f3e203]

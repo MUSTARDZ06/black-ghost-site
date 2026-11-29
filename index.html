@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BLACK GHOST — Elite Video Editing &amp; AI Automation</title>
+  <meta name="description" content="BLACK GHOST delivers elite video editing, AI automation, and digital dominance for brands that refuse to blend in.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <style>
+    :root {
+      --black: #000000;
+      --white: #FFFFFF;
+      --gray: #1F1F1F;
+      --muted: rgba(255, 255, 255, 0.68);
+      --soft: rgba(255, 255, 255, 0.12);
+      --glass: rgba(255, 255, 255, 0.04);
+      --max: 1200px;
+      --radius: 18px;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+      background: var(--black);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--black);
+      color: var(--white);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    img, svg { display: block; max-width: 100%; }
+
+    :focus-visible {
+      outline: 2px solid var(--white);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -100px;
+      z-index: 1000;
+      padding: 0.75rem 1rem;
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--black);
+      font-weight: 800;
+      transition: top 0.2s var(--ease);
+    }
+
+    .skip-link:focus { top: 1rem; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--gray);
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+    }
+
+    .nav {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 650;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .glow-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 0.85rem 1.25rem;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
+      color: var(--white);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease);
+    }
+
+    .glow-button:hover,
+    .glow-button:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.68);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.07));
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.22), 0 0 48px rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-cta { white-space: nowrap; }
+
+    .hero {
+      min-height: calc(100vh - 73px);
+      display: flex;
+      align-items: center;
+      padding: 5rem 1.25rem;
+      border-bottom: 1px solid var(--gray);
+      background: radial-gradient(circle at 50% -20%, rgba(255, 255, 255, 0.10), transparent 55%), var(--black);
+    }
+
+    .hero-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      padding: 0.45rem 0.85rem;
+      border: 1px solid var(--gray);
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    h1, h2, h3 { margin: 0; color: var(--white); }
+
+    h1 {
+      font-size: clamp(2.5rem, 8vw, 5.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 1.5rem auto 0;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .insta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 0.85rem 1.25rem;
+      color: var(--white);
+      font-weight: 800;
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), filter 0.25s var(--ease);
+    }
+
+    .insta:hover,
+    .insta:focus-visible {
+      transform: translateY(-2px);
+      filter: saturate(1.15);
+      box-shadow: 0 0 24px rgba(220, 39, 67, 0.45), 0 0 48px rgba(188, 24, 136, 0.25);
+    }
+
+    .section {
+      padding: 5rem 1.25rem;
+      border-bottom: 1px solid var(--gray);
+    }
+
+    .section-inner { max-width: var(--max); margin: 0 auto; }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 2rem;
+    }
+
+    .section-kicker {
+      margin: 0 0 0.5rem;
+      color: rgba(255, 255, 255, 0.58);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+
+    .section-lead {
+      margin: 1rem 0 0;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    .grid { display: grid; gap: 1rem; }
+
+    .vault-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .card {
+      position: relative;
+      min-width: 0;
+      border: 1px solid var(--gray);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      background: rgba(255, 255, 255, 0.035);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease);
+    }
+
+    .card:hover,
+    .card:focus-within {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.055);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 30px rgba(255, 255, 255, 0.06);
+    }
+
+    .video-frame {
+      aspect-ratio: 16 / 9;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1rem;
+      border: 1px solid var(--gray);
+      border-radius: 14px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02)),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 12px);
+      color: rgba(255, 255, 255, 0.72);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--gray);
+      border-radius: 999px;
+      padding: 0.35rem 0.7rem;
+      color: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .card h3 { margin: 0.85rem 0 0.5rem; font-size: 1.2rem; }
+    .card p { margin: 0; color: rgba(255, 255, 255, 0.68); }
+
+    .pricing-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 800;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 64px;
+      height: 34px;
+    }
+
+    .switch input {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      border: 1px solid var(--gray);
+      background: #000;
+      transition: background 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+
+    .switch-thumb {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--white);
+      transition: transform 0.25s var(--ease);
+    }
+
+    .switch input:checked + .switch-track { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.45); }
+    .switch input:checked + .switch-track .switch-thumb { transform: translateX(30px); }
+    .switch input:focus-visible + .switch-track { outline: 2px solid var(--white); outline-offset: 3px; }
+
+    .save-badge {
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .pricing-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+    .tier {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .tier.featured {
+      border-color: rgba(255, 255, 255, 0.42);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.035));
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 36px rgba(255, 255, 255, 0.08);
+    }
+
+    .most-popular {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--black);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .tier-name {
+      margin-top: 0.75rem;
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .price {
+      display: flex;
+      align-items: baseline;
+      gap: 0.25rem;
+      margin: 1rem 0 0.35rem;
+    }
+
+    .price-currency { font-size: 1.25rem; font-weight: 800; }
+    .amount { font-size: clamp(2rem, 3vw, 2.75rem); font-weight: 950; letter-spacing: -0.03em; }
+    .period { color: rgba(255, 255, 255, 0.62); font-weight: 700; }
+
+    .billing-note {
+      min-height: 1.25rem;
+      margin: 0 0 1rem;
+      color: rgba(255, 255, 255, 0.58);
+      font-size: 0.82rem;
+    }
+
+    .credits {
+      display: inline-flex;
+      align-self: flex-start;
+      margin-bottom: 1rem;
+      padding: 0.45rem 0.75rem;
+      border: 1px solid var(--gray);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .bullets {
+      list-style: none;
+      margin: 0 0 1.25rem;
+      padding: 0;
+      color: rgba(255, 255, 255, 0.74);
+      font-size: 0.93rem;
+    }
+
+    .bullets li {
+      position: relative;
+      padding: 0.45rem 0 0.45rem 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 1rem;
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 999px;
+      background: var(--white);
+    }
+
+    .tier-actions {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: auto;
+    }
+
+    .tier-button {
+      border: 1px solid var(--white);
+      border-radius: 999px;
+      padding: 0.8rem 1rem;
+      background: var(--white);
+      color: var(--black);
+      font-weight: 900;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
+    }
+
+    .tier-button:hover,
+    .tier-button:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.24);
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .why-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .modal[hidden] { display: none; }
+
+    .modal-card {
+      width: min(560px, 100%);
+      max-height: calc(100vh - 2rem);
+      overflow: auto;
+      border: 1px solid var(--gray);
+      border-radius: 22px;
+      padding: 1.5rem;
+      background: #080808;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-head h3 { font-size: 1.5rem; letter-spacing: -0.02em; }
+
+    .icon-button {
+      border: 1px solid var(--gray);
+      border-radius: 999px;
+      width: 2.25rem;
+      height: 2.25rem;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--white);
+      font-weight: 900;
+    }
+
+    .icon-button:hover { background: rgba(255, 255, 255, 0.10); }
+
+    form { display: grid; gap: 1rem; }
+
+    .field { display: grid; gap: 0.4rem; }
+
+    label { font-weight: 800; font-size: 0.9rem; }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--gray);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      background: #000;
+      color: var(--white);
+      font: inherit;
+    }
+
+    input::placeholder, textarea::placeholder { color: rgba(255, 255, 255, 0.42); }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+    }
+
+    textarea { min-height: 110px; resize: vertical; }
+
+    .modal-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+    .secondary-button {
+      border: 1px solid var(--gray);
+      border-radius: 999px;
+      padding: 0.85rem 1.1rem;
+      background: transparent;
+      color: var(--white);
+      font-weight: 800;
+    }
+
+    .secondary-button:hover { background: rgba(255, 255, 255, 0.06); }
+
+    .confirmation {
+      display: none;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 14px;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--white);
+      font-weight: 750;
+    }
+
+    .confirmation.show { display: block; }
+
+    .modal-open { overflow: hidden; }
+
+    footer {
+      padding: 3rem 1.25rem;
+      border-top: 1px solid var(--gray);
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 1100px) {
+      .pricing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 900px) {
+      .vault-grid, .why-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .section { padding: 4rem 1rem; }
+      .hero { padding: 4rem 1rem; }
+      .nav { padding: 0.85rem 1rem; }
+      .brand { letter-spacing: 0.12em; font-size: 0.95rem; }
+      .nav-cta { padding: 0.75rem 0.95rem; font-size: 0.9rem; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .modal-card { padding: 1.15rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#top">BLACK GHOST</a>
+      <ul class="nav-links">
+        <li><a href="#vault">Vault</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#why-us">Why Us</a></li>
+      </ul>
+      <button type="button" class="glow-button nav-cta" data-open-order data-tier="PHANTOM ELITE">Start Project</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <p class="eyebrow">Elite video editing · AI automation · Digital dominance</p>
+        <h1 id="hero-title">WE CAN DO WHAT THE BLUE GENE CAN'T DO</h1>
+        <p class="lead">BLACK GHOST crafts high-retention reels, commercial ads, documentary edits, and AI-powered workflows for brands that want to dominate attention instead of blend into the feed.</p>
+        <div class="hero-actions">
+          <button type="button" class="glow-button" data-open-order data-tier="PHANTOM ELITE">Start Project</button>
+          <a class="glow-button" href="#pricing">View Pricing</a>
+          <!-- Replace https://instagram.com with your exact Instagram handle, e.g. https://instagram.com/blackghost -->
+          <a class="insta" href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="vault" aria-labelledby="vault-title">
+      <div class="section-inner">
+        <div class="section-head">
+          <p class="section-kicker">Video Vault</p>
+          <h2 id="vault-title">Featured production categories</h2>
+          <p class="section-lead">A restrained dark-glass showcase of the work streams BLACK GHOST builds for. Swap in real reels later without changing the layout.</p>
+        </div>
+        <div class="grid vault-grid">
+          <article class="card" aria-labelledby="reels-title">
+            <div class="video-frame" aria-hidden="true">Reels</div>
+            <span class="badge">High Retention</span>
+            <h3 id="reels-title">High-Retention Reels</h3>
+            <p>Short-form edits engineered for hooks, pacing, captions, sound design, and platform-native rhythm that keeps viewers watching.</p>
+          </article>
+          <article class="card" aria-labelledby="commercial-title">
+            <div class="video-frame" aria-hidden="true">Commercials</div>
+            <span class="badge">Brand Systems</span>
+            <h3 id="commercial-title">Commercial Ads</h3>
+            <p>Clean cuts, color grading, motion graphics, and sound polishing for launch campaigns, paid social, and brand storytelling.</p>
+          </article>
+          <article class="card" aria-labelledby="documentary-title">
+            <div class="video-frame" aria-hidden="true">Documentary</div>
+            <span class="badge">Long Form</span>
+            <h3 id="documentary-title">Documentary Edits</h3>
+            <p>Narrative structure, transcript cleanup, b-roll shaping, and export-ready mastering for documentary, interview, and brand film projects.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="section-inner">
+        <div class="section-head">
+          <p class="section-kicker">Pricing</p>
+          <h2 id="pricing-title">Choose your BLACK GHOST tier</h2>
+          <p class="section-lead">Monthly billing by default. Switch to yearly for a 20% discount applied dynamically.</p>
+        </div>
+
+        <div class="pricing-toggle">
+          <span>Monthly</span>
+          <label class="switch" aria-label="Toggle yearly billing with 20 percent discount">
+            <input type="checkbox" id="yearlyToggle" aria-label="Yearly billing">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </label>
+          <span>Yearly</span>
+          <span class="save-badge">20% off</span>
+        </div>
+
+        <div class="grid pricing-grid">
+          <article class="card tier" aria-labelledby="tier-ghost-spark">
+            <span class="badge">GHOST SPARK</span>
+            <h3 id="tier-ghost-spark" class="tier-name">GHOST SPARK</h3>
+            <p class="price"><span class="price-currency">$</span><span class="amount" data-monthly="29">29</span><span class="period">/mo</span></p>
+            <p class="billing-note" data-billing-note>Billed monthly</p>
+            <span class="credits">500 Credits</span>
+            <ul class="bullets">
+              <li>1 featured short-form edit per month</li>
+              <li>Caption and hook polishing</li>
+              <li>1 revision round</li>
+              <li>Standard turnaround</li>
+            </ul>
+            <div class="tier-actions">
+              <button type="button" class="tier-button" data-open-order data-tier="GHOST SPARK">Select GHOST SPARK</button>
+            </div>
+          </article>
+
+          <article class="card tier" aria-labelledby="tier-shadow-mode">
+            <span class="badge">SHADOW MODE</span>
+            <h3 id="tier-shadow-mode" class="tier-name">SHADOW MODE</h3>
+            <p class="price"><span class="price-currency">$</span><span class="amount" data-monthly="49">49</span><span class="period">/mo</span></p>
+            <p class="billing-note" data-billing-note>Billed monthly</p>
+            <span class="credits">1,200 Credits</span>
+            <ul class="bullets">
+              <li>4 short-form edits per month</li>
+              <li>Caption, thumbnail, and title support</li>
+              <li>2 revision rounds</li>
+              <li>Priority scheduling</li>
+            </ul>
+            <div class="tier-actions">
+              <button type="button" class="tier-button" data-open-order data-tier="SHADOW MODE">Select SHADOW MODE</button>
+            </div>
+          </article>
+
+          <article class="card tier featured" aria-labelledby="tier-phantom-elite">
+            <span class="most-popular">MOST POPULAR</span>
+            <span class="badge">PHANTOM ELITE</span>
+            <h3 id="tier-phantom-elite" class="tier-name">PHANTOM ELITE</h3>
+            <p class="price"><span class="price-currency">$</span><span class="amount" data-monthly="99">99</span><span class="period">/mo</span></p>
+            <p class="billing-note" data-billing-note>Billed monthly</p>
+            <span class="credits">3,000 Credits</span>
+            <ul class="bullets">
+              <li>10 short-form edits or 2 commercial cuts per month</li>
+              <li>Motion graphics and sound polishing</li>
+              <li>3 revision rounds</li>
+              <li>AI automation assist</li>
+              <li>Priority support</li>
+            </ul>
+            <div class="tier-actions">
+              <button type="button" class="tier-button" data-open-order data-tier="PHANTOM ELITE">Select PHANTOM ELITE</button>
+            </div>
+          </article>
+
+          <article class="card tier" aria-labelledby="tier-spectre-pro">
+            <span class="badge">SPECTRE PRO</span>
+            <h3 id="tier-spectre-pro" class="tier-name">SPECTRE PRO</h3>
+            <p class="price"><span class="price-currency">$</span><span class="amount" data-monthly="149">149</span><span class="period">/mo</span></p>
+            <p class="billing-note" data-billing-note>Billed monthly</p>
+            <span class="credits">5,000 Credits</span>
+            <ul class="bullets">
+              <li>15 short-form edits or 4 commercial cuts per month</li>
+              <li>Documentary edit support</li>
+              <li>Color grading and advanced sound design</li>
+              <li>4 revision rounds</li>
+              <li>AI workflow integration</li>
+            </ul>
+            <div class="tier-actions">
+              <button type="button" class="tier-button" data-open-order data-tier="SPECTRE PRO">Select SPECTRE PRO</button>
+            </div>
+          </article>
+
+          <article class="card tier" aria-labelledby="tier-apex-overlord">
+            <span class="badge">APEX OVERLORD</span>
+            <h3 id="tier-apex-overlord" class="tier-name">APEX OVERLORD</h3>
+            <p class="price"><span class="price-currency">$</span><span class="amount" data-monthly="399">399</span><span class="period">/mo</span></p>
+            <p class="billing-note" data-billing-note>Billed monthly</p>
+            <span class="credits">Unlimited VIP Credits</span>
+            <ul class="bullets">
+              <li>Unlimited featured edits within scope</li>
+              <li>Commercial, documentary, and reels coverage</li>
+              <li>AI automation architecture</li>
+              <li>Unlimited revision rounds within scope</li>
+              <li>VIP onboarding and priority queue</li>
+            </ul>
+            <div class="tier-actions">
+              <button type="button" class="tier-button" data-open-order data-tier="APEX OVERLORD">Select APEX OVERLORD</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Replace https://instagram.com with your exact Instagram handle before launch. -->
+        <p style="margin-top: 2rem; text-align: center;">
+          <a class="insta" href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="why-us" aria-labelledby="why-title">
+      <div class="section-inner">
+        <div class="section-head">
+          <p class="section-kicker">Why Us</p>
+          <h2 id="why-title">Built for digital dominance</h2>
+          <p class="section-lead">Ultra-minimal output, maximal attention. Every frame, automation, and delivery is checked before it ships.</p>
+        </div>
+        <div class="grid why-grid">
+          <article class="card">
+            <span class="badge">Precision</span>
+            <h3>Elite video editing</h3>
+            <p>Hook engineering, pacing, captions, sound, color, motion, and export-ready delivery for every platform.</p>
+          </article>
+          <article class="card">
+            <span class="badge">Automation</span>
+            <h3>AI automation</h3>
+            <p>Workflows, agents, repurposing pipelines, and client operations that remove repetitive work without lowering quality.</p>
+          </article>
+          <article class="card">
+            <span class="badge">Security</span>
+            <h3>Safe, fast delivery</h3>
+            <p>Clean HTML, XSS-safe form handling, responsive mobile CSS, no broken assets, and fast self-contained performance.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="brand">BLACK GHOST</span>
+      <span>Elite video editing · AI automation · Digital dominance</span>
+      <!-- Replace https://instagram.com with your exact Instagram handle. -->
+      <a class="insta" href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </div>
+  </footer>
+
+  <div class="modal" id="orderModal" hidden role="dialog" aria-modal="true" aria-labelledby="orderTitle" aria-describedby="orderDesc">
+    <div class="modal-card" role="document">
+      <div class="modal-head">
+        <div>
+          <h3 id="orderTitle">Start Project</h3>
+          <p id="orderDesc" style="margin: 0.25rem 0 0; color: rgba(255,255,255,0.68);">Send your details. No data is injected into the page.</p>
+        </div>
+        <button type="button" class="icon-button" data-close-order aria-label="Close order modal">×</button>
+      </div>
+
+      <form id="orderForm" novalidate>
+        <div class="field">
+          <label for="orderName">Name</label>
+          <input id="orderName" name="name" type="text" required maxlength="120" autocomplete="name" spellcheck="false" placeholder="Your name">
+        </div>
+        <div class="field">
+          <label for="orderEmail">Email</label>
+          <input id="orderEmail" name="email" type="email" required maxlength="254" autocomplete="email" spellcheck="false" inputmode="email" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="orderCompany">Company (optional)</label>
+          <input id="orderCompany" name="company" type="text" maxlength="160" autocomplete="organization" spellcheck="false" placeholder="Company name">
+        </div>
+        <div class="field">
+          <label for="orderTier">Tier</label>
+          <select id="orderTier" name="tier" required>
+            <option value="GHOST SPARK">GHOST SPARK — 500 Credits</option>
+            <option value="SHADOW MODE">SHADOW MODE — 1,200 Credits</option>
+            <option value="PHANTOM ELITE" selected>PHANTOM ELITE — 3,000 Credits</option>
+            <option value="SPECTRE PRO">SPECTRE PRO — 5,000 Credits</option>
+            <option value="APEX OVERLORD">APEX OVERLORD — Unlimited VIP Credits</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="orderMessage">Project details</label>
+          <textarea id="orderMessage" name="message" maxlength="2000" spellcheck="true" placeholder="Goals, timeline, references, and constraints"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="tier-button">Start Project</button>
+          <button type="button" class="secondary-button" data-close-order>Cancel</button>
+        </div>
+      </form>
+
+      <p class="confirmation" id="orderConfirmation" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var yearlyToggle = document.getElementById('yearlyToggle');
+      var modal = document.getElementById('orderModal');
+      var form = document.getElementById('orderForm');
+      var confirmation = document.getElementById('orderConfirmation');
+      var tierSelect = document.getElementById('orderTier');
+      var lastFocused = null;
+      var validTiers = ['GHOST SPARK', 'SHADOW MODE', 'PHANTOM ELITE', 'SPECTRE PRO', 'APEX OVERLORD'];
+
+      function updateBilling() {
+        if (!yearlyToggle) return;
+        var yearly = yearlyToggle.checked;
+        document.querySelectorAll('.amount[data-monthly]').forEach(function (el) {
+          var monthly = Number(el.getAttribute('data-monthly'));
+          if (!Number.isFinite(monthly)) return;
+          var value = yearly ? Math.round(monthly * 0.8) : monthly;
+          el.textContent = String(value);
+        });
+        document.querySelectorAll('[data-billing-note]').forEach(function (el) {
+          el.textContent = yearly ? 'Billed annually · 20% discount applied' : 'Billed monthly';
+        });
+        yearlyToggle.setAttribute('aria-checked', yearly ? 'true' : 'false');
+      }
+
+      function setTier(tier) {
+        if (!tierSelect) return;
+        var safeTier = typeof tier === 'string' ? tier : '';
+        tierSelect.value = validTiers.indexOf(safeTier) >= 0 ? safeTier : 'PHANTOM ELITE';
+      }
+
+      function openOrder(tier) {
+        if (!modal || !form || !confirmation) return;
+        lastFocused = document.activeElement;
+        setTier(tier);
+        form.hidden = false;
+        confirmation.textContent = '';
+        confirmation.classList.remove('show');
+        modal.hidden = false;
+        document.body.classList.add('modal-open');
+        window.requestAnimationFrame(function () {
+          var first = form.querySelector('input, select, textarea');
+          if (first && typeof first.focus === 'function') first.focus();
+        });
+      }
+
+      function closeOrder() {
+        if (!modal || !form || !confirmation) return;
+        modal.hidden = true;
+        document.body.classList.remove('modal-open');
+        form.reset();
+        form.hidden = false;
+        confirmation.textContent = '';
+        confirmation.classList.remove('show');
+        if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      }
+
+      if (yearlyToggle) {
+        yearlyToggle.addEventListener('change', updateBilling);
+        updateBilling();
+      }
+
+      document.querySelectorAll('[data-open-order]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          openOrder(button.getAttribute('data-tier') || 'PHANTOM ELITE');
+        });
+      });
+
+      document.querySelectorAll('[data-close-order]').forEach(function (button) {
+        button.addEventListener('click', closeOrder);
+      });
+
+      if (modal) {
+        modal.addEventListener('click', function (event) {
+          if (event.target === modal) closeOrder();
+        });
+      }
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && modal && !modal.hidden) closeOrder();
+      });
+
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          var href = link.getAttribute('href') || '';
+          if (href.length < 2) return;
+          var target = document.querySelector(href);
+          if (!target) return;
+          event.preventDefault();
+          target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+        });
+      });
+
+      if (form) {
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+
+          form.reset();
+          form.hidden = true;
+          if (confirmation) {
+            confirmation.textContent = 'Thank you. Your project request has been received. The BLACK GHOST team will contact you shortly.';
+            confirmation.classList.add('show');
+            confirmation.setAttribute('tabindex', '-1');
+            if (typeof confirmation.focus === 'function') confirmation.focus();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+- main [ref=e2]:
+  - generic [ref=e4]:
+    - link "BLACK GHOST home" [ref=e5] [cursor=pointer]:
+      - /url: /
+      - text: BLACK GHOST
+    - navigation [ref=e9]:
+      - link "Studio" [ref=e10] [cursor=pointer]:
+        - /url: /studio
+      - link "Showcase" [ref=e11] [cursor=pointer]:
+        - /url: /#showcase
+      - link "Pricing" [ref=e12] [cursor=pointer]:
+        - /url: /#pricing
+    - generic [ref=e13]:
+      - generic [ref=e14]: 150credits
+      - button "Sign In" [ref=e16]
+      - link "Get Started" [ref=e18] [cursor=pointer]:
+        - /url: /studio
+      - button "Toggle navigation" [ref=e19]: ≡
+  - generic [ref=e21]:
+    - generic [ref=e22]:
+      - generic [ref=e23]: AI cinema studio · zero setup
+      - heading "Turn Imagination Into Cinema" [level=1] [ref=e27]: Turn ImaginationInto Cinema
+      - paragraph [ref=e28]: Create breathtaking AI video and image sequences in seconds. Direct every frame with cinematic presets, camera movements, and instant HD downloads — no GPU, no waitlist.
+    - generic [ref=e29]:
+      - generic [ref=e31]:
+        - generic [ref=e32]:
+          - textbox "Cinematic prompt" [ref=e36]:
+            - /placeholder: Describe the scene you want to bring to life...
+          - button "Voice to cinema" [ref=e37]
+        - button "Create Now" [ref=e41]
+      - generic [ref=e45]:
+        - button "a ghost drifting through a rain-soaked neon al..." [ref=e46]
+        - button "luxury watch rotating in a volumetric studio b..." [ref=e47]
+        - button "drone pan over a frozen gothic cathedral at da..." [ref=e48]
+    - generic [ref=e49]: Directed by you · rendered by BLACK GHOST
+  - generic [ref=e57]:
+    - generic [ref=e58]:
+      - generic [ref=e59]:
+        - paragraph [ref=e60]: The showcase
+        - heading "Frames that feel impossibly real." [level=2] [ref=e61]
+      - paragraph [ref=e62]: A curated collection of AI-directed moments. Every frame begins with a sentence and ends with a story.
+    - generic [ref=e63]:
+      - generic [ref=e64]:
+        - img "Midnight Reverie"
+        - generic [ref=e67]:
+          - paragraph [ref=e68]: Dark Fantasy
+          - heading "Midnight Reverie" [level=3] [ref=e69]
+      - generic [ref=e73]:
+        - img "Chrome Bloom"
+        - generic [ref=e76]:
+          - paragraph [ref=e77]: Commercial Ad
+          - heading "Chrome Bloom" [level=3] [ref=e78]
+      - generic [ref=e82]:
+        - img "Neon Ghost"
+        - generic [ref=e85]:
+          - paragraph [ref=e86]: Cinematic 4K
+          - heading "Neon Ghost" [level=3] [ref=e87]
+      - generic [ref=e91]:
+        - img "Orbital Silence"
+        - generic [ref=e94]:
+          - paragraph [ref=e95]: Documentary
+          - heading "Orbital Silence" [level=3] [ref=e96]
+      - generic [ref=e100]:
+        - img "Porcelain Storm"
+        - generic [ref=e103]:
+          - paragraph [ref=e104]: Anime & 3D
+          - heading "Porcelain Storm" [level=3] [ref=e105]
+      - generic [ref=e109]:
+        - img "The Last Frame"
+        - generic [ref=e112]:
+          - paragraph [ref=e113]: Cinematic 4K
+          - heading "The Last Frame" [level=3] [ref=e114]
+    - link "Direct your own frame in the studio" [ref=e119] [cursor=pointer]:
+      - /url: /studio
+  - generic [ref=e121]:
+    - generic [ref=e122]:
+      - paragraph [ref=e123]: Membership
+      - heading "Choose your level of obsession." [level=2] [ref=e124]
+      - paragraph [ref=e125]: Start free with 150 credits. Upgrade instantly for unlimited cinematic freedom.
+    - generic [ref=e126]:
+      - generic [ref=e129]:
+        - generic [ref=e131]:
+          - heading "Ghost Starter" [level=3] [ref=e132]
+          - paragraph [ref=e133]: For the first spark of an idea.
+        - generic [ref=e134]:
+          - generic [ref=e135]: $29
+          - text: /mo
+        - generic [ref=e136]: 1,500 credits
+        - list [ref=e140]:
+          - listitem [ref=e141]: 1,500 monthly credits
+          - listitem [ref=e144]: Standard generation queue
+          - listitem [ref=e147]: HD downloads
+          - listitem [ref=e150]: Full commercial license
+        - button "Choose Starter" [ref=e153]
+      - generic [ref=e157]:
+        - generic [ref=e159]:
+          - heading "Ghost Creator" [level=3] [ref=e160]
+          - paragraph [ref=e161]: For creators shipping every week.
+        - generic [ref=e162]:
+          - generic [ref=e163]: $49
+          - text: /mo
+        - generic [ref=e164]: 3,000 credits
+        - list [ref=e168]:
+          - listitem [ref=e169]: 3,000 monthly credits
+          - listitem [ref=e172]: Priority generation queue
+          - listitem [ref=e175]: Director presets
+          - listitem [ref=e178]: Full commercial license
+        - button "Choose Creator" [ref=e181]
+      - generic [ref=e186]:
+        - generic [ref=e187]:
+          - generic [ref=e188]:
+            - heading "Ghost Pro" [level=3] [ref=e189]
+            - paragraph [ref=e190]: For studios with a pulse.
+          - text: Popular
+        - generic [ref=e191]:
+          - generic [ref=e192]: $99
+          - text: /mo
+        - generic [ref=e193]: 7,000 credits
+        - list [ref=e197]:
+          - listitem [ref=e198]: 7,000 monthly credits
+          - listitem [ref=e201]: Highest priority queue
+          - listitem [ref=e204]: Advanced camera controls
+          - listitem [ref=e207]: Full commercial license
+        - button "Choose Pro" [ref=e210]
+      - generic [ref=e214]:
+        - generic [ref=e216]:
+          - heading "Ghost Studio" [level=3] [ref=e217]
+          - paragraph [ref=e218]: For teams building worlds.
+        - generic [ref=e219]:
+          - generic [ref=e220]: $149
+          - text: /mo
+        - generic [ref=e221]: 12,000 credits
+        - list [ref=e225]:
+          - listitem [ref=e226]: 12,000 monthly credits
+          - listitem [ref=e229]: Team workspace ready
+          - listitem [ref=e232]: Batch generation
+          - listitem [ref=e235]: Full commercial license
+        - button "Choose Studio" [ref=e238]
+      - generic [ref=e242]:
+        - generic [ref=e244]:
+          - heading "Ghost Enterprise" [level=3] [ref=e245]
+          - paragraph [ref=e246]: For limitless cinematic output.
+        - generic [ref=e247]:
+          - generic [ref=e248]: $400
+          - text: /mo
+        - generic [ref=e249]: 40,000 credits
+        - list [ref=e253]:
+          - listitem [ref=e254]: 40,000 monthly credits
+          - listitem [ref=e257]: Dedicated capacity
+          - listitem [ref=e260]: Custom model routing
+          - listitem [ref=e263]: Full commercial license
+        - button "Choose Enterprise" [ref=e266]
+  - generic [ref=e269]:
+    - paragraph [ref=e270]: The next frame is yours
+    - heading "Open the studio." [level=2] [ref=e271]
+    - paragraph [ref=e272]: 150 free credits are waiting. No setup, no hardware, no compromise.
+    - link "Enter BLACK GHOST Studio" [ref=e273] [cursor=pointer]:
+      - /url: /studio
+  - generic [ref=e275]:
+    - generic [ref=e276]: BLACK GHOST
+    - paragraph [ref=e279]: Directed by imagination. Rendered in the dark.
+    - generic [ref=e280]:
+      - link "Studio" [ref=e281] [cursor=pointer]:
+        - /url: /studio
+      - link "Pricing" [ref=e282] [cursor=pointer]:
+        - /url: /#pricing
