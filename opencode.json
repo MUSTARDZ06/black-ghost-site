@@ -21,6 +21,29 @@
       "url": "https://api.githubcopilot.com/mcp/",
       "oauth": true,
       "enabled": true
+    },
+    "headroom": {
+      "type": "local",
+      "command": ["headroom", "mcp", "serve"],
+      "enabled": true
+    }
+  },
+  "provider": {
+    "freellmapi": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "FreeLLMAPI",
+      "baseURL": "http://127.0.0.1:3001/v1",
+      "apiKey": "free-local",
+      "model": "freellmapi/auto",
+      "options": {
+        "baseURL": "http://127.0.0.1:3001/v1",
+        "apiKey": "free-local"
+      },
+      "models": {
+        "freellmapi/auto": {
+          "name": "freellmapi/auto"
+        }
+      }
     }
   }
 }
