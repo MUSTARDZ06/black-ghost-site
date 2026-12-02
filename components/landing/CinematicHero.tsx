@@ -9,6 +9,7 @@ import { useCallback, useMemo, useState } from "react";
 import { cinematicArtUrl } from "@/lib/art";
 import { formatNumber } from "@/lib/format";
 import { FREE_CREDITS } from "@/lib/plans";
+import { sanitizePrompt } from "@/lib/sanitize";
 import { useSpeech } from "@/lib/useSpeech";
 
 const QUICK_PROMPTS = [
@@ -42,7 +43,8 @@ export function CinematicHero() {
   );
 
   const create = () => {
-    const value = prompt.trim() || "A monochrome cinematic scene rendered in BLACK GHOST studio";
+    const trimmed = sanitizePrompt(prompt.trim());
+    const value = trimmed || "A monochrome cinematic scene rendered in BLACK GHOST studio";
     router.push(`/studio?prompt=${encodeURIComponent(value)}`);
   };
 
