@@ -11,3 +11,6 @@ next-env.d.ts
 
 .vercel
 .env*
+
+desktop-app/node_modules
+desktop-app/dist

@@ -1,0 +1,50 @@
+name: sentinel-24-7
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch: {}
+
+jobs:
+  sentinel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install
+        run: npm ci
+
+      - name: Build verification (0 errors)
+        run: npm run build
+
+      - name: Dependency audit
+        run: npm audit --audit-level=high || true
+
+      - name: Verify 24/7 availability + security headers
+        run: |
+          curl -fsS -o /dev/null -w 'HTTP %{http_code}\n' https://black-ghost.vercel.app
+          curl -fsS https://black-ghost.vercel.app/api/sentinel
+
+      - name: Trigger alerts on failure
+        if: failure()
+        run: |
+          echo "Sentinel failed. Checking webhook..."
+          if [ -n "$SENTINEL_N8N_WEBHOOK_URL" ]; then
+            curl -fsS -X POST "$SENTINEL_N8N_WEBHOOK_URL" -H 'Content-Type: application/json' -d '{"source":"sentinel-24-7","status":"failure"}' || true
+          fi
+        env:
+          SENTINEL_N8N_WEBHOOK_URL: ${{ secrets.SENTINEL_N8N_WEBHOOK_URL }}
+
+      - name: Sentinel check with optional alerts
+        run: curl -fsS https://black-ghost.vercel.app/api/sentinel
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SENTINEL_N8N_WEBHOOK_URL: ${{ secrets.SENTINEL_N8N_WEBHOOK_URL }}

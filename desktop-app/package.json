@@ -1,0 +1,40 @@
+{
+  "name": "black-ghost-hq-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BLACK GHOST — 101-Agent HQ desktop shell",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "latest"
+  },
+  "build": {
+    "appId": "com.blackghost.hq",
+    "productName": "BLACK GHOST HQ",
+    "artifactName": "BLACK GHOST HQ.exe",
+    "asar": true,
+    "files": [
+      "main.js",
+      "preload.js",
+      "fallback.html",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "directories": {
+      "output": "dist"
+    }
+  }
+}
