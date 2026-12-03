@@ -1,0 +1,18 @@
+node_modules
+.next
+out
+.data
+.vercel
+.env*
+.env.local
+
+desktop-app/node_modules
+desktop-app/dist
+desktop-app
+
+.git
+.agents
+.opencode
+
+# not needed by the Next.js app on Vercel
+**/dist
