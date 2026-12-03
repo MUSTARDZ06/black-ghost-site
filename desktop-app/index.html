@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BLACK GHOST — 101-Agent HQ</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<!-- First-launch onboarding -->
+<div id="onboarding" class="gate hidden">
+  <div class="card">
+    <div class="kicker">BLACK GHOST // FOUNDERS VAULT</div>
+    <h1>أهلاً بك في BLACK GHOST</h1>
+    <p>أدخل اسم المستخدم للمؤسس. لن نسأل مرة أخرى على هذا الجهاز (يمكن تعديله من الإعدادات).</p>
+    <input id="onboard-name" type="text" placeholder="اسم المستخدم" maxlength="60" />
+    <button id="onboard-start" class="primary">ابدأ العمل</button>
+  </div>
+</div>
+
+<!-- Vault lock -->
+<div id="lock" class="gate hidden">
+  <div class="card">
+    <div class="kicker">BLACK GHOST // FOUNDERS VAULT</div>
+    <h1>Vault Locked</h1>
+    <p>أدخل passcode المؤسس. `Ctrl+L` يقفل فورًا.</p>
+    <input id="lock-pass" type="password" placeholder="BG-2026-VIP" maxlength="64" />
+    <label class="row"><span>المؤسس</span>
+      <select id="founder-switch">
+        <option value="Founder 01 — CEO">Founder 01 — CEO</option>
+        <option value="Founder 02 — CTO">Founder 02 — CTO</option>
+      </select>
+    </label>
+    <button id="lock-unlock" class="primary">Unlock Vault</button>
+    <div id="lock-err" class="err"></div>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span> BLACK GHOST <small>101-Agent HQ</small></div>
+    <div class="motivation" id="motivation"></div>
+    <div class="topright">
+      <span id="founder-badge" class="badge"></span>
+      <button id="btn-lock" class="ghost">Lock Vault (Ctrl+L)</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar"></nav>
+    <main class="content" id="content"></main>
+    <aside class="chat" id="chat">
+      <div class="chat-head">Full-Control AI Chatbot</div>
+      <div class="chat-log" id="chat-log"></div>
+      <div class="chat-quick">
+        <button data-cmd="NAVIGATE home">home</button>
+        <button data-cmd="ADD_DAILY_TASK تحقق من البناء">+task</button>
+        <button data-cmd="RUN_WORKFLOW">run</button>
+        <button data-cmd="LOCK_APP">lock</button>
+      </div>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" type="text" placeholder="أمر بالعربية/English أو JSON..." />
+        <button type="submit" class="primary">إرسال</button>
+      </form>
+    </aside>
+  </div>
+</div>
+
+<script src="renderer.js"></script>
+</body>
+</html>

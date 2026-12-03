@@ -20,6 +20,9 @@
     "files": [
       "main.js",
       "preload.js",
+      "index.html",
+      "styles.css",
+      "renderer.js",
       "fallback.html",
       "package.json"
     ],
