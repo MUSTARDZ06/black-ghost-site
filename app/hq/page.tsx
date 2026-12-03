@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { AGENTS_101, TIERS } from "@/lib/agents101";
 import { safeJsonArray, sanitizeText } from "@/lib/sanitize";
 
-const PASSCODE = "BG-2026-VIP";
+const PASSCODE = "كلمة_السر_الجديدة";
 const SESSION_KEY = "bg_founders_unlocked";
 const FOUNDER_KEY = "bg_founder";
 const KANBAN_KEY = "bg_hq_kanban";
@@ -161,7 +161,7 @@ export default function HqPage() {
         <button type="button" onClick={lockVault} className="rounded-full border border-white/20 px-5 py-2 text-sm hover:bg-white/10">Lock Vault</button>
       </header>
 
-      <p className="mt-4 text-xs text-zinc-600">Client-side sessionStorage gate (passcode BG-2026-VIP). No server-enforced admin auth; do not rely on this as the sole security boundary.</p>
+      <p className="mt-4 text-xs text-zinc-600">Client-side sessionStorage gate (passcode كلمة_السر_الجديدة). No server-enforced admin auth; do not rely on this as the sole security boundary.</p>
 
       <AgentConsole />
       <ProfitCalculator />

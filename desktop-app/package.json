@@ -6,7 +6,8 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win portable"
+    "dist": "electron-builder --win portable",
+    "test": "node security.test.js"
   },
   "devDependencies": {
     "electron": "latest",
@@ -23,6 +24,7 @@
       "index.html",
       "styles.css",
       "renderer.js",
+      "security.js",
       "fallback.html",
       "package.json"
     ],

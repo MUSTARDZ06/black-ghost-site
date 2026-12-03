@@ -13,6 +13,10 @@ input::placeholder, textarea::placeholder { color: #71717a; }
 .card p { color: #a1a1aa; font-size: 13px; line-height: 1.7; }
 .row { display: flex; align-items: center; gap: 8px; margin: 12px 0; color: #a1a1aa; font-size: 13px; }
 .err { color: #fff; margin-top: 10px; font-size: 12px; }
+.pw { position: relative; }
+.pw input { padding-inline-end: 46px; }
+.eye { position: absolute; inset-inline-end: 6px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: #a1a1aa; padding: 6px; width: auto; border-radius: 8px; }
+.eye:hover { color: #fff; }
 .primary { margin-top: 14px; border: 0; border-radius: 9999px; background: #fff; color: #000; padding: 11px 18px; font-weight: 700; width: 100%; }
 .ghost { border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #fff; border-radius: 9999px; padding: 8px 14px; }
 

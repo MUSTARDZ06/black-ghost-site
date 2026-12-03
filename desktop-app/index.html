@@ -7,14 +7,20 @@
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<!-- First-launch onboarding -->
+<!-- First-launch onboarding / First-Time Setup -->
 <div id="onboarding" class="gate hidden">
   <div class="card">
     <div class="kicker">BLACK GHOST // FOUNDERS VAULT</div>
     <h1>أهلاً بك في BLACK GHOST</h1>
-    <p>أدخل اسم المستخدم للمؤسس. لن نسأل مرة أخرى على هذا الجهاز (يمكن تعديله من الإعدادات).</p>
+    <p>أنشئ إعدادك الأول. اختر اسمك وكلمة سر خاصة بك (4 أحرف على الأقل، أي حروف/أرقام/رموز). لا يوجد باسورد افتراضي مكتوب في التطبيق.</p>
+    <label class="tiny">User Name</label>
     <input id="onboard-name" type="text" placeholder="اسم المستخدم" maxlength="60" />
-    <button id="onboard-start" class="primary">ابدأ العمل</button>
+    <label class="tiny" style="margin-top:10px">Create Your Own Password</label>
+    <div class="pw"><input id="onboard-pass" type="password" minlength="4" maxlength="64" autocomplete="new-password" /><button type="button" class="eye" data-eye="onboard-pass" aria-label="Show/Hide">👁️</button></div>
+    <label class="tiny" style="margin-top:10px">Confirm Password</label>
+    <div class="pw"><input id="onboard-pass2" type="password" minlength="4" maxlength="64" autocomplete="new-password" /><button type="button" class="eye" data-eye="onboard-pass2" aria-label="Show/Hide">👁️</button></div>
+    <div id="onboard-err" class="err"></div>
+    <button id="onboard-start" class="primary">Save &amp; Enter Workspace</button>
   </div>
 </div>
 
@@ -23,8 +29,8 @@
   <div class="card">
     <div class="kicker">BLACK GHOST // FOUNDERS VAULT</div>
     <h1>Vault Locked</h1>
-    <p>أدخل passcode المؤسس. `Ctrl+L` يقفل فورًا.</p>
-    <input id="lock-pass" type="password" placeholder="BG-2026-VIP" maxlength="64" />
+    <p>أدخل كلمة السر الخاصة بك. `Ctrl+L` يقفل فورًا.</p>
+    <div class="pw"><input id="lock-pass" type="password" maxlength="64" autocomplete="current-password" /><button type="button" class="eye" data-eye="lock-pass" aria-label="Show/Hide">👁️</button></div>
     <label class="row"><span>المؤسس</span>
       <select id="founder-switch">
         <option value="Founder 01 — CEO">Founder 01 — CEO</option>
@@ -32,6 +38,7 @@
       </select>
     </label>
     <button id="lock-unlock" class="primary">Unlock Vault</button>
+    <button id="reset-setup" type="button" class="ghost" style="width:100%;margin-top:8px">Reset Setup</button>
     <div id="lock-err" class="err"></div>
   </div>
 </div>
@@ -66,6 +73,7 @@
   </div>
 </div>
 
+<script src="security.js"></script>
 <script src="renderer.js"></script>
 </body>
 </html>

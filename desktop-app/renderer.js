@@ -1,6 +1,5 @@
 'use strict';
 
-const PASSCODE = 'BG-2026-VIP';
 const K = {
   username: 'bg_founder_username',
   founder: 'bg_founder',
@@ -11,7 +10,25 @@ const K = {
   calc: 'bg_calc',
   filter: 'bg_agent_filter',
   settings: 'bg_settings',
+  customPasscode: 'bg_custom_passcode',
+  securityV2Ready: 'bg_security_v2_ready',
 };
+
+/* ---------- Security (custom user-chosen password; no hardcoded fallback) ---------- */
+const BGSec = window.BGSec || {};
+const MIN_PASSCODE_LEN = BGSec.MIN_PASSCODE_LEN || 4;
+const LEGACY_LOCK_KEYS = BGSec.LEGACY_LOCK_KEYS || ['PASSCODE', 'bg_passcode', 'bg_lock_passcode', 'bg_founder_passcode', 'bg_custom_passcode', 'bg_security_v2_ready'];
+function isValidPassword(p) { return (BGSec.isValidPassword || ((x) => typeof x === 'string' && x.length >= MIN_PASSCODE_LEN))(p); }
+function passwordsMatch(a, b) { return (BGSec.passwordsMatch || ((x, y) => x === y))(a, b); }
+function isSecurityV2Ready(v) { return (BGSec.isSecurityV2Ready || ((x) => x === true || x === 1 || x === '1' || x === 'true'))(v); }
+
+function rawGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
+function rawSet(k, v) { try { localStorage.setItem(k, v); } catch { /* ignore */ } }
+function rawRemove(k) { try { localStorage.removeItem(k); } catch { /* ignore */ } }
+function getPasscode() { return rawGet(K.customPasscode) || ''; }
+function hasSecurityV2() { return isSecurityV2Ready(rawGet(K.securityV2Ready)); }
+function isSetup() { return hasSecurityV2() && getPasscode().length >= MIN_PASSCODE_LEN; }
+function clearLegacyLockKeys() { for (const key of LEGACY_LOCK_KEYS) rawRemove(key); }
 
 const MODULES = [
   ['home', '🏠', 'الرئيسية / Home'],
@@ -38,7 +55,7 @@ const TIERS = [
 
 function sanitize(s) { return String(s == null ? '' : s).replace(/<[^>]*>/g, '').replace(/\b(?:javascript|vbscript|data|file|blob)\s*:/gi, '').replace(/[\u0000-\u001F\u007F-\u009F]/g, ' ').trim().slice(0, 4000); }
 function esc(s) { return sanitize(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-function load(k, fb) { try { const v = localStorage.getItem(k); return v == null ? fb : JSON.parse(v); } catch { return fb; } }
+function load(k, fb) { try { const v = localStorage.getItem(k); if (v == null) return fb; try { return JSON.parse(v); } catch { return v; } } catch { return fb; } }
 function save(k, v) { try { localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); } catch { /* ignore */ } }
 function money(n) { return Number.isFinite(n) ? n.toLocaleString(undefined, { maximumFractionDigits: 2 }) : '0'; }
 function $(id) { return document.getElementById(id); }
@@ -62,17 +79,72 @@ function unlockApp() {
   render();
 }
 function lockApp() {
+  if (!isSetup()) return; // never lock a user who hasn't finished first-launch setup
   locked = true;
   $('lock').classList.remove('hidden');
   $('app').classList.add('hidden');
   $('lock-pass').value = '';
+  $('lock-pass').type = 'password';
   $('lock-err').textContent = '';
 }
 function tryUnlock() {
-  if (sanitize($('lock-pass').value) !== PASSCODE) { $('lock-err').textContent = 'Invalid passcode.'; return; }
+  if (!passwordsMatch($('lock-pass').value, getPasscode())) { $('lock-err').textContent = 'Invalid passcode.'; return; }
   founder = $('founder-switch').value || founder;
   save(K.founder, founder);
   unlockApp();
+}
+
+function onboardingSetup() {
+  const name = sanitize($('onboard-name').value);
+  const pw = $('onboard-pass').value;
+  const pw2 = $('onboard-pass2').value;
+  const err = $('onboard-err');
+  if (!name) { err.textContent = 'Please enter your name.'; return; }
+  if (!isValidPassword(pw)) { err.textContent = `Password must be at least ${MIN_PASSCODE_LEN} characters.`; return; }
+  if (!passwordsMatch(pw, pw2)) { err.textContent = 'Passwords do not match.'; return; }
+  save(K.username, name);
+  rawSet(K.customPasscode, pw);
+  rawSet(K.securityV2Ready, 'true');
+  $('onboarding').classList.add('hidden');
+  $('founder-switch').value = founder;
+  unlockApp();
+  chatAdd('Ghost', `يلا يا بطل ${name}، إحنا ورانا شغل طويل!`);
+}
+
+function resetSetup() {
+  clearLegacyLockKeys();
+  rawRemove(K.username);
+  locked = true;
+  $('lock').classList.add('hidden');
+  $('app').classList.add('hidden');
+  showOnboarding();
+}
+
+function changePassword() {
+  const cur = $('sec-current').value;
+  const nw = $('sec-new').value;
+  const nw2 = $('sec-new2').value;
+  const err = $('sec-err');
+  if (!passwordsMatch(cur, getPasscode())) { err.textContent = 'Current password is incorrect.'; return; }
+  if (!isValidPassword(nw)) { err.textContent = `New password must be at least ${MIN_PASSCODE_LEN} characters.`; return; }
+  if (!passwordsMatch(nw, nw2)) { err.textContent = 'New passwords do not match.'; return; }
+  rawSet(K.customPasscode, nw);
+  rawSet(K.securityV2Ready, 'true');
+  err.textContent = 'Password changed.';
+  $('sec-current').value = ''; $('sec-new').value = ''; $('sec-new2').value = '';
+}
+
+function toggleEye(btn) {
+  const input = $(btn.getAttribute('data-eye'));
+  if (!input) return;
+  const show = input.type === 'password';
+  input.type = show ? 'text' : 'password';
+  btn.textContent = show ? '🙈' : '👁️';
+  btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+}
+
+function wireEyes(root) {
+  (root || document).querySelectorAll('[data-eye]').forEach(b => { b.onclick = () => toggleEye(b); });
 }
 
 /* ---------- Data ---------- */
@@ -110,7 +182,7 @@ function renderModule(id) {
   if (id === 'kanban') return kanbanView();
   if (id === 'finance') return financeView();
   if (id === 'monitor') return `<div class="section"><h2>Live Site Monitor</h2><p class="tiny">https://black-ghost.vercel.app</p><p class="tiny">Sentinel: https://black-ghost.vercel.app/api/sentinel</p><button id="ping" class="ghost">Check now</button><div id="mon" class="log"></div></div>`;
-  if (id === 'security') return `<div class="section"><h2>White-Hat Security Vault</h2><ul class="tiny"><li>XSS sanitization</li><li>X-Frame-Options DENY</li><li>X-Content-Type-Options nosniff</li><li>Referrer-Policy</li><li>Permissions-Policy</li><li>no secrets in client</li><li>Vault lock BG-2026-VIP + Ctrl+L</li></ul></div>`;
+  if (id === 'security') return `<div class="section"><h2>White-Hat Security Vault</h2><ul class="tiny"><li>XSS sanitization</li><li>X-Frame-Options DENY</li><li>X-Content-Type-Options nosniff</li><li>Referrer-Policy</li><li>Permissions-Policy</li><li>no secrets in client</li><li>Vault lock + Ctrl+L</li></ul></div>`;
   if (id === 'tools') return `<div class="section"><h2>Developer Toolbox</h2><p class="tiny">npm run build · npm run typecheck · npm run lint · git status · vercel deploy · skillspector --no-llm</p></div>`;
   if (id === 'growth') return `<div class="section"><h2>Growth Studio</h2><p class="tiny">SEO, JSON-LD, sitemap, robots, viral clips, CRO, attribution. (View only.)</p></div>`;
   if (id === 'legal') return `<div class="section"><h2>Legal Vault</h2><p class="tiny">ToS, privacy, IP, equity, AI safety. (View only.)</p></div>`;
@@ -194,7 +266,12 @@ function settingsView() {
    <label class="tiny" style="margin-top:10px">OpenRouter / FreeLLMAPI baseURL</label><input id="set-llm" placeholder="http://127.0.0.1:3001/v1" />
    <label class="tiny" style="margin-top:10px">Live production</label><input value="https://black-ghost.vercel.app" readonly />
    <button id="save-settings" class="primary" style="width:auto">Save</button>
-   <p class="tiny">Passcode: BG-2026-VIP · Ctrl+L lock · https://vercel.app is NOT this app.</p></div>`;
+   <p class="tiny">Password protected · Ctrl+L lock · https://vercel.app is NOT this app.</p></div>
+  <div class="section"><h2>Security Settings (Change Password)</h2>
+   <label class="tiny">Current password</label><div class="pw"><input id="sec-current" type="password" /><button type="button" class="eye" data-eye="sec-current" aria-label="Show/Hide">👁️</button></div>
+   <label class="tiny" style="margin-top:10px">New password (min ${MIN_PASSCODE_LEN})</label><div class="pw"><input id="sec-new" type="password" minlength="${MIN_PASSCODE_LEN}" /><button type="button" class="eye" data-eye="sec-new" aria-label="Show/Hide">👁️</button></div>
+   <label class="tiny" style="margin-top:10px">Confirm new password</label><div class="pw"><input id="sec-new2" type="password" minlength="${MIN_PASSCODE_LEN}" /><button type="button" class="eye" data-eye="sec-new2" aria-label="Show/Hide">👁️</button></div>
+   <button id="sec-save" class="primary" style="width:auto">Change password</button><div id="sec-err" class="err"></div></div>`;
 }
 
 /* ---------- Bind ---------- */
@@ -216,6 +293,8 @@ function bindContent() {
   const ping = $('ping'); if (ping) ping.onclick = pingSite;
   const ss = $('save-settings'); if (ss) ss.onclick = () => { save(K.username, sanitize($('set-name').value)); founder = $('set-founder').value; save(K.founder, founder); render(); };
   document.querySelectorAll('[data-ext]').forEach(a => a.onclick = (e) => { e.preventDefault(); window.blackGhostHQ && window.blackGhostHQ.openExternal(a.href); });
+  const secSave = $('sec-save'); if (secSave) secSave.onclick = changePassword;
+  wireEyes(document);
 }
 
 /* ---------- Actions ---------- */
@@ -285,7 +364,9 @@ function mapNav(s) { s = sanitize(s).toLowerCase(); const map = { home:'home', s
 
 /* ---------- Init ---------- */
 function init() {
-  $('onboard-start').onclick = () => { const name = sanitize($('onboard-name').value); if (!name) return; save(K.username, name); $('onboarding').classList.add('hidden'); $('founder-switch').value = founder; lockApp(); };
+  $('onboard-start').onclick = onboardingSetup;
+  const resetBtn = $('reset-setup'); if (resetBtn) resetBtn.onclick = resetSetup;
+  wireEyes(document);
   $('lock-unlock').onclick = tryUnlock;
   $('lock-pass').addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
   $('btn-lock').onclick = lockApp;
@@ -297,8 +378,7 @@ function init() {
 
   chatAdd('Ghost', 'Full-Control AI Chatbot جاهز. أوامر: NAVIGATE, ADD_DAILY_TASK, CHECK_TASK, ADD_NOTE, RUN_WORKFLOW, SET_CALC, FILTER_AGENTS, LOCK_APP.');
 
-  const username = sanitize(load(K.username, ''));
-  if (!username) { showOnboarding(); }
+  if (!isSetup()) { clearLegacyLockKeys(); showOnboarding(); }
   else { locked = true; lockApp(); }
 }
 
