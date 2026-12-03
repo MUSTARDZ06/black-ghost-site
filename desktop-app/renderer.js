@@ -12,6 +12,7 @@ const K = {
   settings: 'bg_settings',
   customPasscode: 'bg_custom_passcode',
   securityV2Ready: 'bg_security_v2_ready',
+  layout: 'bg_layout',
 };
 
 /* ---------- Security (custom user-chosen password; no hardcoded fallback) ---------- */
@@ -30,19 +31,43 @@ function hasSecurityV2() { return isSecurityV2Ready(rawGet(K.securityV2Ready)); 
 function isSetup() { return hasSecurityV2() && getPasscode().length >= MIN_PASSCODE_LEN; }
 function clearLegacyLockKeys() { for (const key of LEGACY_LOCK_KEYS) rawRemove(key); }
 
+/* Crisp 1.5px monochrome inline SVG icons (zero-emoji policy). */
+function icon(name) {
+  const P = {
+    home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+    copilot: '<rect x="4" y="7" width="16" height="12" rx="2"/><path d="M12 3v4"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/>',
+    agents: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+    flows: '<rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/><path d="M10 7h4a3 3 0 0 1 3 3v4"/>',
+    kanban: '<rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="13" rx="1"/>',
+    finance: '<path d="M3 7h18M3 12h18M3 17h18"/>',
+    monitor: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/>',
+    security: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/>',
+    tools: '<path d="M14 7l3 3-8 8-3-3 8-8Z"/><path d="M4 20l3-3"/>',
+    growth: '<path d="M3 17l6-6 4 4 8-9"/><path d="M21 6v5h-5"/>',
+    legal: '<path d="M12 3v18M5 7h14M7 7l-3 6h6l-3-6ZM17 7l-3 6h6l-3-6Z"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+    check: '<path d="M5 12l5 5L20 7"/>',
+    circle: '<circle cx="12" cy="12" r="8"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  };
+  return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || P.circle}</svg>`;
+}
+
 const MODULES = [
-  ['home', '🏠', 'الرئيسية / Home'],
-  ['copilot', '🤖', 'AI Co-Pilot'],
-  ['agents', '⚙️', '101-Agent Matrix'],
-  ['flows', '🔀', 'n8n Visual Flows'],
-  ['kanban', '📋', 'Co-Founder Kanban'],
-  ['finance', '💰', '50/30/20 Finance & Salary'],
-  ['monitor', '📡', 'Live Site Monitor'],
-  ['security', '🛡️', 'White-Hat Security Vault'],
-  ['tools', '🧰', 'Developer Toolbox'],
-  ['growth', '📈', 'Growth Studio'],
-  ['legal', '⚖️', 'Legal Vault'],
-  ['settings', '⚙️', 'System Settings'],
+  ['home', 'home', 'الرئيسية / Home'],
+  ['copilot', 'copilot', 'AI Co-Pilot'],
+  ['agents', 'agents', '101-Agent Matrix'],
+  ['flows', 'flows', 'n8n Visual Flows'],
+  ['kanban', 'kanban', 'Co-Founder Kanban'],
+  ['finance', 'finance', '50/30/20 Finance & Salary'],
+  ['monitor', 'monitor', 'Live Site Monitor'],
+  ['security', 'security', 'White-Hat Security Vault'],
+  ['tools', 'tools', 'Developer Toolbox'],
+  ['growth', 'growth', 'Growth Studio'],
+  ['legal', 'legal', 'Legal Vault'],
+  ['settings', 'settings', 'System Settings'],
 ];
 
 const TIERS = [
@@ -64,6 +89,7 @@ let active = 'home';
 let locked = true;
 let founder = load(K.founder, 'Founder 01 — CEO');
 let agentFilter = load(K.filter, '');
+let layoutFlip = load(K.layout, 'ltr') === 'flipped' ? 'flipped' : 'ltr';
 
 /* ---------- Onboarding / lock ---------- */
 function showOnboarding() {
@@ -139,7 +165,7 @@ function toggleEye(btn) {
   if (!input) return;
   const show = input.type === 'password';
   input.type = show ? 'text' : 'password';
-  btn.textContent = show ? '🙈' : '👁️';
+  btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#i-${show ? 'eye-off' : 'eye'}"/></svg>`;
   btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
 }
 
@@ -162,7 +188,7 @@ function setCalc(c) { save(K.calc, c); }
 /* ---------- Render ---------- */
 function renderSidebar() {
   $('sidebar').innerHTML = MODULES.map(([id, ic, label]) =>
-    `<button class="navitem ${active === id ? 'active' : ''}" data-nav="${id}">${ic} ${esc(label)}</button>`).join('');
+    `<button class="navitem ${active === id ? 'active' : ''}" data-nav="${id}">${icon(ic)}<span>${esc(label)}</span></button>`).join('');
   $('sidebar').querySelectorAll('[data-nav]').forEach(b => b.onclick = () => navigate(b.getAttribute('data-nav')));
 }
 function navigate(id) { active = id; render(); }
@@ -172,6 +198,21 @@ function render() {
   renderSidebar();
   $('content').innerHTML = renderModule(active);
   bindContent();
+  applyLayout();
+}
+
+/* Instant Right/Left layout flip: swap sidebar + chatbot; persist. */
+function applyLayout() {
+  const el = $('layout');
+  if (!el) return;
+  el.classList.toggle('flip', layoutFlip === 'flipped');
+}
+function toggleLayout() {
+  layoutFlip = layoutFlip === 'flipped' ? 'ltr' : 'flipped';
+  save(K.layout, layoutFlip);
+  applyLayout();
+  flashFeedback();
+  beep();
 }
 
 function renderModule(id) {
@@ -194,7 +235,7 @@ function homeView() {
   const tasks = getTasks();
   const done = tasks.filter(t => t.done).length;
   const pct = tasks.length ? Math.round(done / tasks.length * 100) : 0;
-  const taskList = tasks.map((t, i) => `<div class="task ${t.done ? 'done' : ''}"><span class="check">${t.done ? '✓' : '○'}</span><span class="t">${esc(t.title)}</span><span class="tiny">${t.done ? 'صح' : 'خطأ'}</span><button data-del="${i}" class="ghost">×</button></div>`).join('');
+  const taskList = tasks.map((t, i) => `<div class="task ${t.done ? 'done' : ''}"><span class="check">${icon(t.done ? 'check' : 'circle')}</span><span class="t">${esc(t.title)}</span><span class="tiny">${t.done ? 'صح' : 'خطأ'}</span><button data-del="${i}" class="ghost" aria-label="delete">${icon('x')}</button></div>`).join('');
   return `
   <div class="section">
     <h2>الملاحظات والمهام اليومية (Daily Notes & Tasks)</h2>
@@ -204,10 +245,10 @@ function homeView() {
   <div class="section">
     <h2>Daily To-Do <span class="tiny">${done}/${tasks.length} · ${pct}%</span></h2>
     <div class="progress"><i style="width:${pct}%"></i></div>
-    <form id="task-form"><input id="task-input" placeholder="مهمة جديدة..." /><button class="primary" type="submit">Add ✓</button></form>
+    <form id="task-form"><input id="task-input" placeholder="مهمة جديدة..." /><button class="primary" type="submit">Add</button></form>
     <div id="tasks">${taskList || '<p class="tiny">لا توجد مهام.</p>'}</div>
   </div>
-  <div class="section"><h2>Quick Launch</h2><div class="grid">${MODULES.slice(1,7).map(([id,ic,l])=>`<button class="card-task" data-nav="${id}">${ic} ${esc(l)}</button>`).join('')}</div></div>`;
+  <div class="section"><h2>Quick Launch</h2><div class="grid">${MODULES.slice(1,7).map(([id,ic,l])=>`<button class="card-task" data-nav="${id}">${icon(ic)}<span>${esc(l)}</span></button>`).join('')}</div></div>`;
 }
 
 function agentsView() {
@@ -268,9 +309,9 @@ function settingsView() {
    <button id="save-settings" class="primary" style="width:auto">Save</button>
    <p class="tiny">Password protected · Ctrl+L lock · https://vercel.app is NOT this app.</p></div>
   <div class="section"><h2>Security Settings (Change Password)</h2>
-   <label class="tiny">Current password</label><div class="pw"><input id="sec-current" type="password" /><button type="button" class="eye" data-eye="sec-current" aria-label="Show/Hide">👁️</button></div>
-   <label class="tiny" style="margin-top:10px">New password (min ${MIN_PASSCODE_LEN})</label><div class="pw"><input id="sec-new" type="password" minlength="${MIN_PASSCODE_LEN}" /><button type="button" class="eye" data-eye="sec-new" aria-label="Show/Hide">👁️</button></div>
-   <label class="tiny" style="margin-top:10px">Confirm new password</label><div class="pw"><input id="sec-new2" type="password" minlength="${MIN_PASSCODE_LEN}" /><button type="button" class="eye" data-eye="sec-new2" aria-label="Show/Hide">👁️</button></div>
+   <label class="tiny">Current password</label><div class="pw"><input id="sec-current" type="password" /><button type="button" class="eye" data-eye="sec-current" aria-label="Show/Hide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#i-eye"/></svg></button></div>
+   <label class="tiny" style="margin-top:10px">New password (min ${MIN_PASSCODE_LEN})</label><div class="pw"><input id="sec-new" type="password" minlength="${MIN_PASSCODE_LEN}" /><button type="button" class="eye" data-eye="sec-new" aria-label="Show/Hide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#i-eye"/></svg></button></div>
+   <label class="tiny" style="margin-top:10px">Confirm new password</label><div class="pw"><input id="sec-new2" type="password" minlength="${MIN_PASSCODE_LEN}" /><button type="button" class="eye" data-eye="sec-new2" aria-label="Show/Hide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#i-eye"/></svg></button></div>
    <button id="sec-save" class="primary" style="width:auto">Change password</button><div id="sec-err" class="err"></div></div>`;
 }
 
@@ -305,7 +346,7 @@ function checkTask(query) { const tasks = getTasks(); const q = sanitize(query).
 async function runFlow(i) {
   const flows = getFlows(); const fl = flows[i]; if (!fl) return;
   const log = $('log-' + i); const lines = [];
-  const push = (s) => { lines.push(`<div class="ok">✓ ${esc(s)}</div>`); if (log) log.innerHTML = lines.join(''); };
+  const push = (s) => { lines.push(`<div class="ok">${icon('check')} ${esc(s)}</div>`); if (log) log.innerHTML = lines.join(''); };
   push('1. Trigger'); await wait(150);
   push('2. AI Agent synthesis'); await wait(200);
   push('3. Action dispatched');
@@ -359,7 +400,36 @@ function runCommand(raw) {
     default: badge = 'no-op';
   }
   chatAdd('You', raw, badge);
+  flashFeedback();
+  beep();
 }
+
+/* Interactive sound + visual feedback */
+let audioCtx = null;
+function beep() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    audioCtx = audioCtx || new AC();
+    const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
+    o.frequency.value = 880; g.gain.value = 0.02;
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + 0.08);
+  } catch { /* ignore */ }
+}
+function flashFeedback() {
+  const el = $('app'); if (!el) return;
+  el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 180);
+}
+
+/* Live telemetry: clock + site ping */
+const PING_URL = 'https://black-ghost.vercel.app';
+function startClock() { const t = () => { const el = $('clock'); if (el) el.textContent = new Date().toLocaleTimeString(); }; t(); setInterval(t, 1000); }
+async function pingOnce() {
+  const el = $('ping-status'); if (!el) return;
+  try { const r = await fetch(PING_URL + '/api/sentinel', { cache: 'no-store' }); await r.json().catch(() => ({})); el.textContent = `site ${r.ok ? 'up' : 'down'} ${r.status}`; }
+  catch { el.textContent = 'site down'; }
+}
+function startPing() { pingOnce(); setInterval(pingOnce, 15000); }
 function mapNav(s) { s = sanitize(s).toLowerCase(); const map = { home:'home', studio:'copilot', copilot:'copilot', agents:'agents', '101':'agents', flows:'flows', n8n:'flows', kanban:'kanban', finance:'finance', monitor:'monitor', security:'security', tools:'tools', growth:'growth', legal:'legal', settings:'settings' }; return map[s] || (MODULES.find(m => m[0]===s || m[2].toLowerCase().includes(s))?.[0] ?? 'home'); }
 
 /* ---------- Init ---------- */
@@ -370,16 +440,24 @@ function init() {
   $('lock-unlock').onclick = tryUnlock;
   $('lock-pass').addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
   $('btn-lock').onclick = lockApp;
+  const flipBtn = $('btn-flip'); if (flipBtn) flipBtn.onclick = toggleLayout;
   $('founder-switch').value = founder;
   document.querySelectorAll('.chat-quick [data-cmd]').forEach(b => b.onclick = () => runCommand(b.getAttribute('data-cmd')));
   $('chat-form').onsubmit = (e) => { e.preventDefault(); const v = $('chat-input').value; if (!v.trim()) return; runCommand(v); $('chat-input').value = ''; };
-  document.addEventListener('keydown', e => { if (e.ctrlKey && (e.key || '').toLowerCase() === 'l') { e.preventDefault(); lockApp(); } });
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey && (e.key || '').toLowerCase() === 'l') { e.preventDefault(); lockApp(); }
+    if (e.ctrlKey && (e.key || '').toLowerCase() === 'b') { e.preventDefault(); toggleLayout(); }
+  });
   if (window.blackGhostHQ && window.blackGhostHQ.onVaultLock) window.blackGhostHQ.onVaultLock(() => lockApp());
 
   chatAdd('Ghost', 'Full-Control AI Chatbot جاهز. أوامر: NAVIGATE, ADD_DAILY_TASK, CHECK_TASK, ADD_NOTE, RUN_WORKFLOW, SET_CALC, FILTER_AGENTS, LOCK_APP.');
 
   if (!isSetup()) { clearLegacyLockKeys(); showOnboarding(); }
   else { locked = true; lockApp(); }
+
+  startClock();
+  startPing();
+  applyLayout();
 }
 
 document.addEventListener('DOMContentLoaded', init);

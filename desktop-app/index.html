@@ -7,6 +7,11 @@
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+<!-- Inline SVG icon sprite (zero-emoji policy) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 10.6a3 3 0 0 0 4.2 4.2"/><path d="M9.9 4.2A10 10 0 0 1 12 4c6 0 10 7 10 7a17 17 0 0 1-3.2 4.3"/><path d="M6.6 6.6A17 17 0 0 0 2 11s4 7 10 7a10 10 0 0 0 4.4-1"/></symbol>
+</defs></svg>
 <!-- First-launch onboarding / First-Time Setup -->
 <div id="onboarding" class="gate hidden">
   <div class="card">
@@ -16,9 +21,9 @@
     <label class="tiny">User Name</label>
     <input id="onboard-name" type="text" placeholder="اسم المستخدم" maxlength="60" />
     <label class="tiny" style="margin-top:10px">Create Your Own Password</label>
-    <div class="pw"><input id="onboard-pass" type="password" minlength="4" maxlength="64" autocomplete="new-password" /><button type="button" class="eye" data-eye="onboard-pass" aria-label="Show/Hide">👁️</button></div>
+    <div class="pw"><input id="onboard-pass" type="password" minlength="4" maxlength="64" autocomplete="new-password" /><button type="button" class="eye" data-eye="onboard-pass" aria-label="Show/Hide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#i-eye"/></svg></button></div>
     <label class="tiny" style="margin-top:10px">Confirm Password</label>
-    <div class="pw"><input id="onboard-pass2" type="password" minlength="4" maxlength="64" autocomplete="new-password" /><button type="button" class="eye" data-eye="onboard-pass2" aria-label="Show/Hide">👁️</button></div>
+    <div class="pw"><input id="onboard-pass2" type="password" minlength="4" maxlength="64" autocomplete="new-password" /><button type="button" class="eye" data-eye="onboard-pass2" aria-label="Show/Hide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#i-eye"/></svg></button></div>
     <div id="onboard-err" class="err"></div>
     <button id="onboard-start" class="primary">Save &amp; Enter Workspace</button>
   </div>
@@ -30,7 +35,7 @@
     <div class="kicker">BLACK GHOST // FOUNDERS VAULT</div>
     <h1>Vault Locked</h1>
     <p>أدخل كلمة السر الخاصة بك. `Ctrl+L` يقفل فورًا.</p>
-    <div class="pw"><input id="lock-pass" type="password" maxlength="64" autocomplete="current-password" /><button type="button" class="eye" data-eye="lock-pass" aria-label="Show/Hide">👁️</button></div>
+    <div class="pw"><input id="lock-pass" type="password" maxlength="64" autocomplete="current-password" /><button type="button" class="eye" data-eye="lock-pass" aria-label="Show/Hide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#i-eye"/></svg></button></div>
     <label class="row"><span>المؤسس</span>
       <select id="founder-switch">
         <option value="Founder 01 — CEO">Founder 01 — CEO</option>
@@ -49,11 +54,14 @@
     <div class="motivation" id="motivation"></div>
     <div class="topright">
       <span id="founder-badge" class="badge"></span>
+      <span id="clock" class="badge" aria-live="polite"></span>
+      <span id="ping-status" class="badge" aria-live="polite">site —</span>
+      <button id="btn-flip" class="ghost" title="Flip Layout (Ctrl+B)" aria-label="Flip Layout R and L">Flip Layout</button>
       <button id="btn-lock" class="ghost">Lock Vault (Ctrl+L)</button>
     </div>
   </header>
 
-  <div class="layout">
+  <div class="layout" id="layout">
     <nav class="sidebar" id="sidebar"></nav>
     <main class="content" id="content"></main>
     <aside class="chat" id="chat">
