@@ -1,0 +1,172 @@
+import { NextResponse } from "next/server";
+import { AGENTS_101 } from "@/lib/agents101";
+import { sanitizeText } from "@/lib/sanitize";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const MAX_BODY_BYTES = 64 * 1024;
+
+type JsonRecord = Record<string, unknown>;
+
+function isRecord(v: unknown): v is JsonRecord {
+  return typeof v === "object" && v !== null && !Array.isArray(v);
+}
+
+function pickString(...values: unknown[]): string {
+  for (const v of values) {
+    if (typeof v === "string" && v.trim()) return v;
+  }
+  return "";
+}
+
+function getToolCalls(message: JsonRecord): JsonRecord[] {
+  const calls = message.toolCalls ?? message.toolCallList ?? message.tool_calls;
+  return Array.isArray(calls) ? calls.filter(isRecord) : [];
+}
+
+function toolCallId(call: JsonRecord): string {
+  return pickString(call.id, call.toolCallId, call.tool_call_id, call.name) || "call";
+}
+
+function toolCallPrompt(call: JsonRecord): string {
+  const args = call.arguments ?? call.args ?? call.parameters ?? call.input;
+  if (typeof args === "string") {
+    try {
+      const parsed: unknown = JSON.parse(args);
+      if (isRecord(parsed)) return pickString(parsed.prompt, parsed.message, parsed.query, parsed.text, parsed.task, parsed.transcript);
+    } catch {
+      return args;
+    }
+    return args;
+  }
+  if (isRecord(args)) return pickString(args.prompt, args.message, args.query, args.text, args.task, args.transcript);
+  return pickString(call.message, call.prompt, call.query, call.text, call.transcript);
+}
+
+function extractPrompt(body: unknown, form: Record<string, string>): string {
+  // Twilio Voice
+  const twilio = pickString(form.SpeechResult, form.Transcript, form.Body, form.speechResult, form.transcript);
+  if (twilio) return twilio;
+
+  if (!isRecord(body)) return "";
+  const message = isRecord(body.message) ? body.message : {};
+  const artifact = isRecord(message.artifact) ? message.artifact : {};
+
+  // Vapi tool-calls
+  for (const call of getToolCalls(message)) {
+    const p = toolCallPrompt(call);
+    if (p) return p;
+  }
+
+  // Vapi transcripts / messages
+  if (Array.isArray(message.messages)) {
+    for (let i = message.messages.length - 1; i >= 0; i--) {
+      const m = message.messages[i];
+      if (!isRecord(m)) continue;
+      const role = pickString(m.role);
+      if (role && role !== "user") continue;
+      const c = pickString(m.content, m.message, m.transcript, m.text);
+      if (c) return c;
+    }
+  }
+  if (Array.isArray(artifact.messages)) {
+    for (let i = artifact.messages.length - 1; i >= 0; i--) {
+      const m = artifact.messages[i];
+      if (!isRecord(m)) continue;
+      const role = pickString(m.role);
+      if (role && role !== "user") continue;
+      const c = pickString(m.content, m.message, m.transcript, m.text);
+      if (c) return c;
+    }
+  }
+
+  return pickString(
+    message.transcript,
+    message.content,
+    message.message,
+    message.userInput,
+    message.speech,
+    message.text,
+    artifact.transcript,
+    artifact.summary,
+    body.transcript,
+    body.speech,
+    body.message,
+    body.prompt,
+    body.text,
+    body.query,
+    typeof body.message === "string" ? body.message : undefined,
+  );
+}
+
+function authorized(req: Request): boolean {
+  const secret = process.env.GHOST_CALL_SECRET;
+  if (!secret) return true;
+  const header = req.headers.get("x-ghost-call-secret") || req.headers.get("authorization") || "";
+  return header === secret || header === `Bearer ${secret}`;
+}
+
+function spokenResponse(prompt: string): string {
+  const clean = sanitizeText(prompt, 1000);
+  if (!clean) return "Hey Boss, take your time, man. No rush today—just tell me what you need whenever you're ready.";
+  return `I heard you, Boss. This minimal endpoint does not execute remote actions or save anything. Tell me what you need whenever you're ready.`;
+}
+
+function escapeXml(s: string): string {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+}
+
+export async function POST(req: Request): Promise<NextResponse | Response> {
+  if (!authorized(req)) return NextResponse.json({ ok: false, error: "unauthorized" }, { status: 401 });
+
+  const contentType = req.headers.get("content-type") || "";
+  const raw = await req.text().catch(() => "");
+  if (raw.length > MAX_BODY_BYTES) return NextResponse.json({ ok: false, error: "body_too_large" }, { status: 413 });
+
+  let body: unknown = {};
+  let form: Record<string, string> = {};
+
+  if (contentType.includes("application/x-www-form-urlencoded")) {
+    const params = new URLSearchParams(raw);
+    params.forEach((value, key) => { form[key] = value; });
+  } else if (raw.trim()) {
+    try {
+      body = JSON.parse(raw) as unknown;
+    } catch {
+      return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
+    }
+  }
+
+  const prompt = sanitizeText(extractPrompt(body, form), 1000);
+  const spoken = spokenResponse(prompt);
+  const agentCount = AGENTS_101.length;
+  const type = isRecord(body) && isRecord(body.message) ? pickString(body.message.type) : "";
+
+  // Twilio wants TwiML; Vapi/others get JSON. No external calls, no persistence.
+  const wantsTwiML = contentType.includes("application/x-www-form-urlencoded") || pickString(form.To, form.From).length > 0;
+  if (wantsTwiML) {
+    const xml = `<?xml version="1.0" encoding="UTF-8"?><Response><Say>${escapeXml(spoken)}</Say></Response>`;
+    return new Response(xml, { status: 200, headers: { "Content-Type": "text/xml; charset=utf-8" } });
+  }
+
+  if (type === "end-of-call-report") return NextResponse.json({ ok: true, accepted: true, noSideEffects: true, agentCount });
+
+  if (type === "tool-calls") {
+    const message = isRecord(body) && isRecord(body.message) ? body.message : {};
+    const results = getToolCalls(message).map((call) => ({ toolCallId: toolCallId(call), result: spoken }));
+    return NextResponse.json({ ok: true, results, spokenResponse: spoken, noSideEffects: true, agentCount });
+  }
+
+  if (type === "assistant-request") return NextResponse.json({ ok: true, assistant: { firstMessage: spoken }, spokenResponse: spoken, noSideEffects: true, agentCount });
+
+  return NextResponse.json({
+    ok: true,
+    spokenResponse: spoken,
+    providerNeutral: true,
+    noSideEffects: true,
+    authRequired: Boolean(process.env.GHOST_CALL_SECRET),
+    agentMatrix: { count: agentCount, source: "lib/agents101.ts", remoteActionsExecuted: false },
+    message: "Minimal Phase 3 endpoint; Vapi/Twilio provider auth and live phone verification not performed.",
+  });
+}
