@@ -19,7 +19,7 @@ jobs:
           cache: 'npm'
 
       - name: Install
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       - name: Build verification (0 errors)
         run: npm run build
@@ -34,6 +34,7 @@ jobs:
 
       - name: Trigger alerts on failure
         if: failure()
+        continue-on-error: true
         run: |
           echo "Sentinel failed. Checking webhook..."
           if [ -n "$SENTINEL_N8N_WEBHOOK_URL" ]; then

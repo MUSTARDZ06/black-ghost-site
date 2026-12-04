@@ -100,9 +100,13 @@ function extractPrompt(body: unknown, form: Record<string, string>): string {
   );
 }
 
+function ownerSecret(): string {
+  return process.env.GHOST_OWNER_PASSCODE || process.env.GHOST_CALL_SECRET || "";
+}
+
 function authorized(req: Request): boolean {
-  const secret = process.env.GHOST_CALL_SECRET;
-  if (!secret) return true;
+  const secret = ownerSecret();
+  if (!secret) return false; // mandatory owner lock; never default-open
   const header = req.headers.get("x-ghost-call-secret") || req.headers.get("authorization") || "";
   return header === secret || header === `Bearer ${secret}`;
 }
@@ -117,7 +121,14 @@ function escapeXml(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 }
 
+export async function GET(req: Request): Promise<NextResponse> {
+  if (!ownerSecret()) return NextResponse.json({ ok: false, error: "owner_lock_not_configured" }, { status: 503 });
+  if (!authorized(req)) return NextResponse.json({ ok: false, error: "unauthorized" }, { status: 401 });
+  return NextResponse.json({ ok: true, ownerOnly: true, locked: true, noSideEffects: true, agentCount: AGENTS_101.length, phase: "minimal-ghost-call" });
+}
+
 export async function POST(req: Request): Promise<NextResponse | Response> {
+  if (!ownerSecret()) return NextResponse.json({ ok: false, error: "owner_lock_not_configured" }, { status: 503 });
   if (!authorized(req)) return NextResponse.json({ ok: false, error: "unauthorized" }, { status: 401 });
 
   const contentType = req.headers.get("content-type") || "";
@@ -165,7 +176,7 @@ export async function POST(req: Request): Promise<NextResponse | Response> {
     spokenResponse: spoken,
     providerNeutral: true,
     noSideEffects: true,
-    authRequired: Boolean(process.env.GHOST_CALL_SECRET),
+    ownerOnly: true,
     agentMatrix: { count: agentCount, source: "lib/agents101.ts", remoteActionsExecuted: false },
     message: "Minimal Phase 3 endpoint; Vapi/Twilio provider auth and live phone verification not performed.",
   });

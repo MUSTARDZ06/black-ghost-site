@@ -38,7 +38,7 @@ const SEED_TASKS: KanbanTask[] = [
   { id: "seed-3", title: "P1: Sync AGENTS.md 101-agent constitution", priority: "P1 High", assignee: "Founder 1", column: "backlog", createdAt: new Date(0).toISOString() },
   { id: "seed-4", title: "P1: Verify hero -> /studio pipeline + credit economy", priority: "P1 High", assignee: "Founder 2", column: "backlog", createdAt: new Date(0).toISOString() },
   { id: "seed-5", title: "P1: GitHub sync + Vercel production redeploy", priority: "P1 High", assignee: "Founder 2", column: "in-progress", createdAt: new Date(0).toISOString() },
-  { id: "seed-6", title: "P2: 50/30/20 profit-share salary modeling", priority: "P2 Normal", assignee: "Founder 1", column: "in-progress", createdAt: new Date(0).toISOString() },
+  { id: "seed-6", title: "P2: 80/20 profit-share salary modeling", priority: "P2 Normal", assignee: "Founder 1", column: "in-progress", createdAt: new Date(0).toISOString() },
 ];
 
 function money(n: number): string {
@@ -279,13 +279,12 @@ function AgentConsole() {
   );
 }
 
-/* ---------------- Module 3.3: 50/30/20 Profit & Salary Calculator ---------------- */
+/* ---------------- Module 3.3: 80/20 Profit & Salary Calculator ---------------- */
 function ProfitCalculator() {
   const [subscribers, setSubscribers] = useState(100);
   const [avgPrice, setAvgPrice] = useState(99);
   const [monthlyCosts, setMonthlyCosts] = useState(2000);
   const [egpPerUsd, setEgpPerUsd] = useState(50);
-  const [targetSalary, setTargetSalary] = useState(5000);
 
   const calc = useMemo(() => {
     const subs = Math.max(0, subscribers);
@@ -294,43 +293,30 @@ function ProfitCalculator() {
     const rate = egpPerUsd > 0 ? egpPerUsd : 50;
     const gross = subs * price;
     const net = Math.max(0, gross - costs);
-    const ops = net * 0.5;
-    const foundersPool = net * 0.3;
-    const reserve = net * 0.2;
-    const perFounderUsd = foundersPool / 2;
-    const perFounderEgp = perFounderUsd * rate;
-    const foundersPoolEgp = foundersPool * rate;
-    // subscribers needed so each founder hits targetSalary (USD/mo)
-    const targetPool = Math.max(0, targetSalary) * 2; // 30% pool funding two founders
-    const neededNet = targetPool / 0.3;
-    const neededSubs = price > 0 ? Math.ceil((neededNet + costs) / price) : 0;
-    return { gross, net, ops, foundersPool, reserve, perFounderUsd, perFounderEgp, foundersPoolEgp, neededSubs };
-  }, [subscribers, avgPrice, monthlyCosts, egpPerUsd, targetSalary]);
+    const ops = net * 0.8; // 80% Operations, Growth & Co-Founder Salaries
+    const reserve = net * 0.2; // 20% Emergency & Strategic Reserve
+    const opsEgp = ops * rate;
+    return { gross, net, ops, reserve, opsEgp };
+  }, [subscribers, avgPrice, monthlyCosts, egpPerUsd]);
 
   return (
     <section className="mt-8 rounded-2xl border border-white/[0.12] bg-[#0A0A0A] p-6">
-      <h2 className="font-display text-xl">Live Co-Founder Profit, Unit-Economics & Salary Calculator (50/30/20)</h2>
-      <p className="mt-1 text-xs text-zinc-500">Net distributable profit after cloud/API costs: 50% Operations/Growth · 30% Co-Founders (50/50) · 20% Reserve. USD + EGP.</p>
+      <h2 className="font-display text-xl">Live Co-Founder Profit, Unit-Economics & Salary Calculator (80/20)</h2>
+      <p className="mt-1 text-xs text-zinc-500">Net revenue after cloud/API costs: 80% Operations, Growth &amp; Co-Founder Salaries · 20% Emergency &amp; Strategic Reserve. USD + EGP.</p>
 
-      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <NumField label="Active Monthly Subscribers" value={subscribers} min={0} max={10000} step={1} onChange={setSubscribers} />
         <NumField label="Avg Subscription Price ($)" value={avgPrice} min={0} step={1} onChange={setAvgPrice} />
         <NumField label="Monthly AI API + Cloud Costs ($)" value={monthlyCosts} min={0} step={50} onChange={setMonthlyCosts} />
         <NumField label="EGP / USD Rate" value={egpPerUsd} min={1} step={0.5} onChange={setEgpPerUsd} />
-        <NumField label="Target Founder Salary ($/mo, each)" value={targetSalary} min={0} step={100} onChange={setTargetSalary} />
       </div>
 
-      <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <Stat label="Gross Monthly Revenue" value={`$${money(calc.gross)}`} />
-        <Stat label="Net Profit (after costs)" value={`$${money(calc.net)}`} />
-        <Stat label="50% Operations & Growth" value={`$${money(calc.ops)}`} />
-        <Stat label="20% Emergency Reserve" value={`$${money(calc.reserve)}`} />
-        <Stat label="30% Co-Founders Pool" value={`$${money(calc.foundersPool)} / EGP ${money(calc.foundersPoolEgp)}`} />
-        <Stat label="Per Co-Founder (USD)" value={`$${money(calc.perFounderUsd)}`} accent />
-        <Stat label="Per Co-Founder (EGP)" value={`EGP ${money(calc.perFounderEgp)}`} accent />
-        <Stat label="Subs to hit target salary" value={`${money(calc.neededSubs)} paid`} accent />
+        <Stat label="Net Revenue (after costs)" value={`$${money(calc.net)}`} />
+        <Stat label="80% Operations, Growth & Co-Founder Salaries" value={`$${money(calc.ops)} / EGP ${money(calc.opsEgp)}`} accent />
+        <Stat label="20% Emergency & Strategic Reserve" value={`$${money(calc.reserve)}`} accent />
       </div>
-      <p className="mt-3 text-[11px] text-zinc-600">Milestone: ~{money(calc.neededSubs)} paid subscribers needed so each co-founder earns ~${money(targetSalary)}/mo from the 30% pool (50/50).</p>
     </section>
   );
 }
