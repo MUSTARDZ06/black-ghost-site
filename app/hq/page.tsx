@@ -4,8 +4,6 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { AGENTS_101, TIERS } from "@/lib/agents101";
 import { safeJsonArray, sanitizeText } from "@/lib/sanitize";
 
-const PASSCODE = process.env.NEXT_PUBLIC_HQ_PASSCODE || "";
-const SESSION_KEY = "bg_founders_unlocked";
 const FOUNDER_KEY = "bg_founder";
 const KANBAN_KEY = "bg_hq_kanban";
 const MAX_ATTEMPTS = 5;
@@ -56,17 +54,23 @@ export default function HqPage() {
   const [renderNow, setRenderNow] = useState(0);
   const [hydrated, setHydrated] = useState(false);
 
-  // hydration-safe restore
+  // Server-verified session restore; browser-only sessionStorage cannot unlock.
   useEffect(() => {
-    try {
-      const sessionUnlocked = window.sessionStorage.getItem(SESSION_KEY) === "1";
-      setUnlocked(sessionUnlocked);
-      const savedFounder = window.sessionStorage.getItem(FOUNDER_KEY) as Founder | null;
-      if (savedFounder === "Founder 01 — CEO / Product" || savedFounder === "Founder 02 — CTO / Engineering") setFounder(savedFounder);
-    } catch {
-      /* ignore */
+    let cancelled = false;
+    async function restoreSession(): Promise<void> {
+      try {
+        const res = await fetch("/api/hq-unlock", { cache: "no-store" });
+        if (!cancelled) setUnlocked(res.ok);
+        const savedFounder = window.sessionStorage.getItem(FOUNDER_KEY) as Founder | null;
+        if (!cancelled && (savedFounder === "Founder 01 — CEO / Product" || savedFounder === "Founder 02 — CTO / Engineering")) setFounder(savedFounder);
+      } catch {
+        if (!cancelled) setUnlocked(false);
+      } finally {
+        if (!cancelled) setHydrated(true);
+      }
     }
-    setHydrated(true);
+    void restoreSession();
+    return () => { cancelled = true; };
   }, []);
 
   useEffect(() => {
@@ -76,21 +80,14 @@ export default function HqPage() {
     return () => window.clearInterval(id);
   }, [lockedUntil]);
 
-  const tryUnlock = useCallback(() => {
+  const tryUnlock = useCallback(async () => {
     const now = Date.now();
     if (lockedUntil > now) {
       setError(`Too many attempts. Try again in ${Math.ceil((lockedUntil - now) / 1000)}s.`);
       return;
     }
-    if (sanitizeText(passcode, 200) === PASSCODE) {
-      setUnlocked(true);
-      setError("");
-      setAttempts(0);
-      try {
-        window.sessionStorage.setItem(SESSION_KEY, "1");
-        window.sessionStorage.setItem(FOUNDER_KEY, founder);
-      } catch { /* ignore */ }
-    } else {
+
+    const registerFailure = (): void => {
       const next = attempts + 1;
       setAttempts(next);
       if (next >= MAX_ATTEMPTS) {
@@ -102,14 +99,38 @@ export default function HqPage() {
       } else {
         setError(`Invalid passcode. ${MAX_ATTEMPTS - next} attempt(s) left.`);
       }
+    };
+
+    let res: Response;
+    try {
+      res = await fetch("/api/hq-unlock", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ passcode }),
+      });
+    } catch {
+      registerFailure();
+      return;
     }
+
+    if (res.status === 503) {
+      setError("Server HQ lock is not configured.");
+      return;
+    }
+    if (!res.ok) { registerFailure(); return; }
+
+    setUnlocked(true);
+    setPasscode("");
+    setError("");
+    setAttempts(0);
+    try { window.sessionStorage.setItem(FOUNDER_KEY, founder); } catch { /* ignore */ }
   }, [passcode, founder, attempts, lockedUntil]);
 
-  const lockVault = useCallback(() => {
+  const lockVault = useCallback(async () => {
     setUnlocked(false);
     setPasscode("");
     setError("");
-    try { window.sessionStorage.removeItem(SESSION_KEY); } catch { /* ignore */ }
+    try { await fetch("/api/hq-unlock", { method: "DELETE" }); } catch { /* local lock still applies */ }
   }, []);
 
   if (!hydrated) return null;
@@ -121,7 +142,7 @@ export default function HqPage() {
         <div className="w-full max-w-md rounded-2xl border border-white/[0.12] bg-[#0A0A0A] p-8">
           <p className="text-[11px] uppercase tracking-[0.35em] text-zinc-500">BLACK GHOST // FOUNDERS VAULT</p>
           <h1 className="mt-3 font-display text-2xl">Private Command Center</h1>
-          <p className="mt-3 text-sm text-zinc-400">Enter the founder passcode. Public visitors never see this.</p>
+          <p className="mt-3 text-sm text-zinc-400">Enter the founder passcode. Only server-verified HQ sessions can unlock this.</p>
 
           <label className="mt-6 block text-xs uppercase tracking-widest text-zinc-500">Co-Founder</label>
           <select
@@ -138,7 +159,7 @@ export default function HqPage() {
             type="password"
             value={passcode}
             onChange={(e) => setPasscode(e.target.value)}
-            onKeyDown={(e) => { if (e.key === "Enter") tryUnlock(); }}
+            onKeyDown={(e) => { if (e.key === "Enter") void tryUnlock(); }}
             placeholder="••••••••••••"
             autoComplete="off"
             disabled={cooling}
@@ -153,7 +174,7 @@ export default function HqPage() {
           >
             Unlock Vault
           </button>
-          <p className="mt-4 text-[11px] text-zinc-600">Client-side gate. Not server-enforced auth. Hidden + noindex.</p>
+          <p className="mt-4 text-[11px] text-zinc-600">Server-verified session. Server-enforced HQ access. Hidden + noindex.</p>
         </div>
       </div>
     );
@@ -170,7 +191,7 @@ export default function HqPage() {
         <button type="button" onClick={lockVault} className="rounded-full border border-white/20 px-5 py-2 text-sm hover:bg-white/10">Lock Vault</button>
       </header>
 
-      <p className="mt-4 text-xs text-zinc-600">Client-side sessionStorage gate (passcode كلمة_السر_الجديدة). No server-enforced admin auth; do not rely on this as the sole security boundary.</p>
+      <p className="mt-4 text-xs text-zinc-600">Server-verified httpOnly session; server-enforced HQ access; hidden + noindex.</p>
 
       <AgentConsole />
       <ProfitCalculator />
