@@ -76,7 +76,7 @@ export async function GET(): Promise<NextResponse<SentinelReport>> {
       method: "GET",
       redirect: "follow",
       signal: AbortSignal.timeout(15000),
-      headers: { "User-Agent": "black-ghost-sentinel" },
+      headers: { "User-Agent": "BLACK-GHOST-SENTINEL" },
     });
     httpStatus = res.status;
     uptime = res.ok;
