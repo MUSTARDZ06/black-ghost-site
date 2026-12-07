@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { AGENTS_101, TIERS } from "@/lib/agents101";
 import { safeJsonArray, sanitizeText } from "@/lib/sanitize";
 
-const PASSCODE = "كلمة_السر_الجديدة";
+const PASSCODE = process.env.NEXT_PUBLIC_HQ_PASSCODE || "";
 const SESSION_KEY = "bg_founders_unlocked";
 const FOUNDER_KEY = "bg_founder";
 const KANBAN_KEY = "bg_hq_kanban";
