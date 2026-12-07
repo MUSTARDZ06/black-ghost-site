@@ -568,3 +568,13 @@ Canonical machine-readable source: `lib/agents101.ts`. This file is generated.
 - **Key Deliverables:** Cross-division synthesis; Task routing; Conflict prevention; Final production sign-off; Unified executive report
 - **Trigger Conditions:** Any cross-division request; Final sign-off; Conflict resolution
 
+
+<!-- token-hygiene:start -->
+## Token Hygiene (Mandatory)
+- Start with `PROJECT_MEMORY.md`; refresh it after structural changes; keep it under 800 tokens.
+- Use targeted `rg` searches + Context7; read only relevant files; no full-repo scans or raw dumps.
+- Always use Headroom compression for large outputs (`headroom_compress`, `headroom_retrieve`, `headroom_stats`); retrieve only missing details.
+- Never read or scan `node_modules`, `.venv`, `dist`, `.next`, `build`, `__pycache__`, `package-lock.json`, `*-lock.json`, `*.lock`, `pnpm-lock.yaml`, `yarn.lock`, `bun.lock`, `bun.lockb`, `uv.lock`, `Cargo.lock`, `poetry.lock`, or other lockfiles.
+- Delegate heavy scans, repo-wide reviews, long builds, and noisy diagnostics to subagents; return concise verified summaries.
+- Keep commands narrow; verify outputs; never print, commit, or log secrets.
+<!-- token-hygiene:end -->

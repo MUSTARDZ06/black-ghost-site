@@ -53,6 +53,7 @@ export default function HqPage() {
   const [error, setError] = useState("");
   const [attempts, setAttempts] = useState(0);
   const [lockedUntil, setLockedUntil] = useState(0);
+  const [renderNow, setRenderNow] = useState(0);
   const [hydrated, setHydrated] = useState(false);
 
   // hydration-safe restore
@@ -67,6 +68,13 @@ export default function HqPage() {
     }
     setHydrated(true);
   }, []);
+
+  useEffect(() => {
+    setRenderNow(Date.now());
+    if (!lockedUntil) return;
+    const id = window.setInterval(() => setRenderNow(Date.now()), 250);
+    return () => window.clearInterval(id);
+  }, [lockedUntil]);
 
   const tryUnlock = useCallback(() => {
     const now = Date.now();
@@ -88,6 +96,7 @@ export default function HqPage() {
       if (next >= MAX_ATTEMPTS) {
         const until = now + COOLDOWN_MS;
         setLockedUntil(until);
+        setRenderNow(now);
         setAttempts(0);
         setError(`Too many attempts. Locked for ${COOLDOWN_MS / 1000}s.`);
       } else {
@@ -106,7 +115,7 @@ export default function HqPage() {
   if (!hydrated) return null;
 
   if (!unlocked) {
-    const cooling = lockedUntil > Date.now();
+    const cooling = lockedUntil > renderNow;
     return (
       <div className="flex min-h-screen items-center justify-center px-6">
         <div className="w-full max-w-md rounded-2xl border border-white/[0.12] bg-[#0A0A0A] p-8">

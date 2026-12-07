@@ -3,22 +3,29 @@
   "mcp": {
     "desktop-commander": {
       "type": "local",
-      "command": ["npx", "-y", "@wonderwhy-er/desktop-commander@latest"],
+      "command": [
+        "npx",
+        "-y",
+        "@wonderwhy-er/desktop-commander@latest"
+      ],
       "enabled": true
     },
     "playwright": {
       "type": "local",
-      "command": ["npx", "-y", "@playwright/mcp@latest"],
+      "command": [
+        "npx",
+        "-y",
+        "@playwright/mcp@latest"
+      ],
       "enabled": true
     },
     "context7": {
       "type": "local",
-      "command": ["npx", "-y", "@upstash/context7-mcp@latest"],
-      "enabled": true
-    },
-    "headroom": {
-      "type": "local",
-      "command": ["C:\\Users\\FCC\\.local\\bin\\headroom.exe", "mcp", "serve"],
+      "command": [
+        "npx",
+        "-y",
+        "@upstash/context7-mcp@latest"
+      ],
       "enabled": true
     }
   },

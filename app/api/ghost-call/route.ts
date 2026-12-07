@@ -107,14 +107,96 @@ function ownerSecret(): string {
 function authorized(req: Request): boolean {
   const secret = ownerSecret();
   if (!secret) return false; // mandatory owner lock; never default-open
-  const header = req.headers.get("x-ghost-call-secret") || req.headers.get("authorization") || "";
+  const header = req.headers.get("x-ghost-passcode") || req.headers.get("x-ghost-call-secret") || req.headers.get("authorization") || "";
   return header === secret || header === `Bearer ${secret}`;
 }
 
-function spokenResponse(prompt: string): string {
+const GHOST_SYSTEM = "You are GHOST, a calm, laid-back English best-friend assistant. Speak in relaxed unhurried en-US English. No rush. Honest; no fake success. The BLACK GHOST 101-agent matrix is available as context/count only; do not claim remote agent execution, persistence, tools, webhooks, or side effects. Keep the response concise and natural for speech.";
+
+function agentContext(): string {
+  return AGENTS_101.slice(0, 101).map((a) => `#${a.id} ${a.title} (${a.tierName}): ${a.mandate}`).join("\n").slice(0, 12000);
+}
+
+async function tryChatCompletion(url: string, headers: Record<string, string>, body: unknown): Promise<string | null> {
+  try {
+    const res = await fetch(url, { method: "POST", headers, body: JSON.stringify(body), signal: AbortSignal.timeout(15000) });
+    if (!res.ok) return null;
+    const data: unknown = await res.json().catch(() => null);
+    if (!isRecord(data)) return null;
+    const choices = data.choices;
+    if (Array.isArray(choices) && choices.length > 0) {
+      const first = choices[0];
+      if (isRecord(first) && isRecord(first.message)) {
+        const content = first.message.content;
+        if (typeof content === "string" && content.trim()) return sanitizeText(content, 2000);
+      }
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+async function callQwen(prompt: string, model: string, hfToken: string): Promise<string | null> {
+  return tryChatCompletion(
+    "https://router.huggingface.co/v1/chat/completions",
+    { "Content-Type": "application/json", Authorization: `Bearer ${hfToken}` },
+    {
+      model,
+      messages: [
+        { role: "system", content: GHOST_SYSTEM + "\n\n101-agent context:\n" + agentContext() },
+        { role: "user", content: prompt },
+      ],
+      max_tokens: 350,
+      temperature: 0.4,
+    },
+  );
+}
+
+async function callGemini(prompt: string, geminiKey: string): Promise<string | null> {
+  try {
+    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": geminiKey },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: GHOST_SYSTEM }] },
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        generationConfig: { maxOutputTokens: 350, temperature: 0.4 },
+      }),
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!res.ok) return null;
+    const data: unknown = await res.json().catch(() => null);
+    if (!isRecord(data) || !Array.isArray(data.candidates)) return null;
+    const first = data.candidates[0];
+    if (!isRecord(first) || !isRecord(first.content) || !Array.isArray(first.content.parts)) return null;
+    const text = first.content.parts.map((p) => (isRecord(p) && typeof p.text === "string" ? p.text : "")).join("").trim();
+    return text ? sanitizeText(text, 2000) : null;
+  } catch {
+    return null;
+  }
+}
+
+async function spokenResponse(prompt: string): Promise<string> {
   const clean = sanitizeText(prompt, 1000);
   if (!clean) return "Hey Boss, take your time, man. No rush today—just tell me what you need whenever you're ready.";
-  return `I heard you, Boss. This minimal endpoint does not execute remote actions or save anything. Tell me what you need whenever you're ready.`;
+
+  const hfToken = process.env.HF_TOKEN || "";
+  const geminiKey = process.env.GEMINI_API_KEY || "";
+
+  if (hfToken) {
+    const qwen25 = await callQwen(clean, "Qwen/Qwen2.5-72B-Instruct", hfToken);
+    if (qwen25) return qwen25;
+    const qwen3 = await callQwen(clean, "Qwen/Qwen3-235B-A22B", hfToken);
+    if (qwen3) return qwen3;
+  }
+
+  if (geminiKey) {
+    const gemini = await callGemini(clean, geminiKey);
+    if (gemini) return gemini;
+  }
+
+  return `I heard you, Boss. I couldn't reach a configured model right now, so no remote action has been executed or saved. Try again in a moment.`;
 }
 
 function escapeXml(s: string): string {
@@ -150,11 +232,11 @@ export async function POST(req: Request): Promise<NextResponse | Response> {
   }
 
   const prompt = sanitizeText(extractPrompt(body, form), 1000);
-  const spoken = spokenResponse(prompt);
+  const spoken = await spokenResponse(prompt);
   const agentCount = AGENTS_101.length;
   const type = isRecord(body) && isRecord(body.message) ? pickString(body.message.type) : "";
 
-  // Twilio wants TwiML; Vapi/others get JSON. No external calls, no persistence.
+  // Twilio wants TwiML; Vapi/others get JSON. Optional model calls only; no persistence or side effects.
   const wantsTwiML = contentType.includes("application/x-www-form-urlencoded") || pickString(form.To, form.From).length > 0;
   if (wantsTwiML) {
     const xml = `<?xml version="1.0" encoding="UTF-8"?><Response><Say>${escapeXml(spoken)}</Say></Response>`;
