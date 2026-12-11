@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { AGENTS_101, type Agent } from "@/lib/agents101";
 import { HQ_SESSION_COOKIE, hqOwnerSecret, hqSessionToken, secureEqual } from "@/lib/hq-auth";
+import { sendWhatsAppNotification } from "@/app/api/notify/route";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -193,8 +194,13 @@ export async function POST(req: Request): Promise<NextResponse> {
 
   const latencyMs = Date.now() - started;
   if (!result) {
+    await sendWhatsAppNotification("agent_alert", {
+      agentId: `#${String(agentId).padStart(3, "0")}`,
+      title,
+      reason: "provider_failure_503",
+    });
     return NextResponse.json(
-      { ok: false, error: "no_provider_configured_or_calls_failed", agentId: `#${String(agentId).padStart(3, "0")}`, title, latencyMs, noSideEffects: true },
+      { ok: false, error: "no_provider_configured_or_calls_failed", agentId: `#${String(agentId).padStart(3, "0")}`, title, latencyMs, noSideEffects: false, notificationMayHaveBeenSent: true },
       { status: 503, headers: { "Cache-Control": "no-store" } },
     );
   }

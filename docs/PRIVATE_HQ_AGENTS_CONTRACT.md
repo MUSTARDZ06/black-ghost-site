@@ -108,6 +108,62 @@ const data = await res.json();
 
 Because this app’s `/hq` currently uses client `sessionStorage`, **do not** put `GHOST_OWNER_PASSCODE` in browser. A server-side protected proxy, server action, or valid HttpOnly `bg_founders_unlocked_server`, or an owner-provided backend session is needed. **No frontend was changed.**
 
+## `POST /api/notify` — WhatsApp owner notifications
+
+Separate backend route; **no frontend files changed**. **Rate-limited** per IP + event, `5` requests/minute per running instance; not global across Vercel instances. **Not owner-only** unless a caller/server proxy adds it; no public fields are required. No secrets printed. `Cache-Control=no-store`. `runtime=nodejs`, `dynamic=force-dynamic`.
+
+### Request
+```ts
+{
+  event: "visitor" | "subscription" | "agent_alert",
+  details: Record<string, string>
+}
+```
+- `event` **required**.
+- `details` **optional object**, string values only; non-strings ignored; max 25 keys; keys sanitized; keys matching `key|token|secret|password|passcode|credential|auth` are dropped; values sanitized + truncated; `details={}` allowed. No nested objects. No phone number or API key fields are needed.
+- invalid JSON → `400 invalid_json`; invalid event → `400 invalid_event`; rate limit → `429 rate_limited`.
+- `details` example:
+```json
+{
+  "event": "subscription",
+  "details": { "plan": "Ghost Spark", "source": "checkout", "email": "owner@example.com" }
+}
+```
+
+### Message + responsible agent
+```text
+BLACK GHOST
+Agent #66 HQ Telemetry Aggregator
+event=visitor
+key=value
+...
+```
+- `visitor` → **Agent #66 HQ Telemetry Aggregator**
+- `subscription` → **Agent #79 Webhook Dispatcher**
+- `agent_alert` → **Agent #66 HQ Telemetry Aggregator**
+- `message` is URL-encoded before dispatch. Message max 3500 chars.
+- `app/api/agents/ops` automatically sends `agent_alert` on `503 provider_failure`, with `agentId`, `title`, `reason=provider_failure_503`. No notification on `200`, no `critical` field, no `fullSweep`.
+- `/api/agents/ops` `503` returns `notificationMayHaveBeenSent=true`, `noSideEffects=false`, `persistence=false`-style no persistence; `noSideEffects` in `/api/agents/ops` `200` remains true because no extra GHOST side effect is added to a successful model dispatch. **WhatsApp notification on `503` can be sent if configured.**
+
+### Provider (CallMeBot Free WhatsApp, verified docs)
+```http
+GET https://api.callmebot.com/whatsapp.php?phone=<WHATSAPP_PHONE>&text=<URL_ENCODED_TEXT>&apikey=<WHATSAPP_API_KEY>
+```
+- Server env only: **`WHATSAPP_PHONE`**, **`WHATSAPP_API_KEY`**.
+- Never print or commit phone number, `apikey`, token, secret, or passcode.
+- `WHATSAPP_PHONE`: your WhatsApp number with country code, as required by CallMeBot; no value included here.
+- `WHATSAPP_API_KEY`: key received from CallMeBot activation; no value included here.
+- Nothing sent if either env missing:
+```json
+{ "ok": true, "skipped": "no_whatsapp_configured" }
+```
+- Success **when CallMeBot returns HTTP 2xx**:
+```json
+{ "ok": true, "sent": true }
+```
+`sent=true` means provider accepted the request, **not** proof of WhatsApp read/delivery. `502` `{ ok:false, error:"whatsapp_..." }` on provider/transport failure; provider body not returned.
+- CallMeBot Free is personal-use; `https://callmebot.com{phone}` in a mandate is **not** the API URL. CallMeBot itself has a bot number that must be added + activation message `I allow callmebot to send me messages`; bot number/current availability must be checked on CallMeBot. No activation verified here.
+
 ## Verification
 
 ```powershell
@@ -126,11 +182,11 @@ Verifier checks source roster `#001`–`#101`, no public references, unauth `401
 
 No links in `components/**` or public `app/page.tsx`. No `GET`/`POST` public mode. No `noindex` change needed; API auth is server-side. No secrets in repo/client. `/api/ghost-call` does not return this roster.
 
-## Not implemented
+## Not implemented / not claimed
 
-- `/api/hq-unlock` exists; cookie issuance shown. End-to-end cookie check optional live mode uses `x-owner-token`, not `/api/hq-unlock`.
-- **Single-agent Qwen→Gemini dispatch implemented**; actual success requires `HF_TOKEN` or `GEMINI_API_KEY`, working provider/model, network; no live call verified in source build.
-- No 24/7 full sweep; `sentinel-24-7` not wired to owner `/api/agents/ops`; no auto-remediation; `autoFixesApplied=0`.
-- No persistence; `lastSweepTimestamp=null`; `activeCount` is registered count.
-- No actual `Qwen` / `Gemini` per-agent calls; fallback list only. `HF_TOKEN` presence doesn’t prove provider health. Model labels match existing `app/api/ghost-call`, not verified live per-agent.
-- No public exposure; no frontend edits.
+- `/api/hq-unlock` exists; end-to-end `RUN_LIVE_CHECK` uses `x-owner-token`, not a live `/api/hq-unlock` session check.
+- **Single-agent Qwen→Gemini dispatch implemented**; actual success needs `HF_TOKEN` or `GEMINI_API_KEY`, working provider/model/network; no live call verified in source build.
+- No `fullSweep`, no `Qwen3`, no 24/7 full sweep; `sentinel-24-7` not wired to `/api/agents/ops`; no auto-remediation; `autoFixesApplied=0`.
+- No persistence/queue; `lastSweepTimestamp=null`; `activeCount` is registered count; no persistent `POST` log.
+- `HF_TOKEN` / `GEMINI_API_KEY` presence doesn’t prove provider health.
+- **WhatsApp `503` provider-failure hook implemented**; `WHATSAPP_PHONE` / `WHATSAPP_API_KEY` not verified; CallMeBot activation not completed. No `critical`-task classification, no `subscription` / `visitor` automatic emission from this backend route; those events are available for `POST /api/notify`. No public exposure; no frontend edits.
