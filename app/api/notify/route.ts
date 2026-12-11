@@ -56,7 +56,45 @@ function checkRateLimit(key: string): boolean {
 
 function json(status: number, body: Record<string, unknown>) { return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } }); }
 
-export async function sendWhatsAppNotification(event: NotifyEvent, details: Details = {}): Promise<{ ok: true; sent: true } | { ok: true; skipped: "no_whatsapp_configured" } | { ok: false; error: string }> {
+type SendResult = { ok: true; sent: true } | { ok: true; skipped: string } | { ok: false; error: string };
+
+async function sendNtfy(message: string, event: NotifyEvent): Promise<SendResult> {
+  const topic = process.env.NTFY_TOPIC || "";
+  if (!topic) return { ok: true, skipped: "no_ntfy_topic" };
+  const safeTopic = topic.replace(/^\/+/, ""); // topic name, not full URL
+  const url = `https://ntfy.sh/${encodeURIComponent(safeTopic)}`;
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain; charset=utf-8", Title: `BLACK GHOST ${event}`, Priority: event === "agent_alert" ? "high" : "default" },
+      body: message,
+      cache: "no-store",
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) return { ok: false, error: `ntfy_${res.status}` };
+    return { ok: true, sent: true };
+  } catch { return { ok: false, error: "ntfy_request_failed" }; }
+}
+
+async function sendTelegram(message: string, event: NotifyEvent): Promise<SendResult> {
+  const token = process.env.TELEGRAM_BOT_TOKEN || "";
+  const chatId = process.env.TELEGRAM_CHAT_ID || "";
+  if (!token) return { ok: true, skipped: "no_telegram_token" };
+  if (!chatId) return { ok: true, skipped: "no_telegram_chat_id" };
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(token)}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: chatId, text: `${message}`.slice(0, 4000), disable_notification: event !== "agent_alert" }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) return { ok: false, error: `telegram_${res.status}` };
+    return { ok: true, sent: true };
+  } catch { return { ok: false, error: "telegram_request_failed" }; }
+}
+
+async function sendWhatsAppProvider(event: NotifyEvent, details: Details = {}): Promise<SendResult> {
   const phone = process.env.WHATSAPP_PHONE || "";
   const apiKey = process.env.WHATSAPP_API_KEY || "";
   if (!phone || !apiKey) return { ok: true, skipped: "no_whatsapp_configured" };
@@ -70,6 +108,21 @@ export async function sendWhatsAppNotification(event: NotifyEvent, details: Deta
   } catch { return { ok: false, error: "whatsapp_request_failed" }; }
 }
 
+export async function sendNotification(event: NotifyEvent, details: Details = {}): Promise<SendResult> {
+  const message = formatMessage(event, cleanDetails(details));
+  const attempts = await Promise.all([
+    sendWhatsAppProvider(event, details), // CallMeBot is optional
+    sendNtfy(message, event),
+    sendTelegram(message, event),
+  ]);
+  if (attempts.some((a) => a.ok && "sent" in a)) return { ok: true, sent: true };
+  const failures = attempts.filter((a): a is { ok: false; error: string } => !a.ok);
+  if (failures.length) return { ok: false, error: failures.map((f) => f.error).slice(0, 5).join(",") || "notification_dispatch_failed" };
+  return { ok: true, skipped: "no_notification_channels_configured" };
+}
+
+export async function sendWhatsAppNotification(event: NotifyEvent, details: Details = {}): Promise<SendResult> { return sendNotification(event, details); }
+
 export async function POST(req: Request): Promise<NextResponse> {
   const ip = (req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "unknown").split(",")[0].trim() || "unknown";
   let body: NotifyBody = {};
@@ -78,7 +131,7 @@ export async function POST(req: Request): Promise<NextResponse> {
   if (!isNotifyEvent(body.event)) return json(400, { ok: false, error: "invalid_event" });
   const event = body.event;
   if (!checkRateLimit(`${ip}:${event}`)) return json(429, { ok: false, error: "rate_limited" });
-  const result = await sendWhatsAppNotification(event, cleanDetails(body.details));
+  const result = await sendNotification(event, cleanDetails(body.details));
   if (result.ok) return json(200, result);
   return json(502, result); // provider failure, secrets/provider body not returned
 }

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { AGENTS_101, type Agent } from "@/lib/agents101";
 import { HQ_SESSION_COOKIE, hqOwnerSecret, hqSessionToken, secureEqual } from "@/lib/hq-auth";
-import { sendWhatsAppNotification } from "@/app/api/notify/route";
+import { sendNotification } from "@/app/api/notify/route";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -194,7 +194,7 @@ export async function POST(req: Request): Promise<NextResponse> {
 
   const latencyMs = Date.now() - started;
   if (!result) {
-    await sendWhatsAppNotification("agent_alert", {
+    await sendNotification("agent_alert", {
       agentId: `#${String(agentId).padStart(3, "0")}`,
       title,
       reason: "provider_failure_503",

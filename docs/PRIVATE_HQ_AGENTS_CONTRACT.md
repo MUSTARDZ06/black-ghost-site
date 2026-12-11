@@ -108,7 +108,7 @@ const data = await res.json();
 
 Because this app’s `/hq` currently uses client `sessionStorage`, **do not** put `GHOST_OWNER_PASSCODE` in browser. A server-side protected proxy, server action, or valid HttpOnly `bg_founders_unlocked_server`, or an owner-provided backend session is needed. **No frontend was changed.**
 
-## `POST /api/notify` — WhatsApp owner notifications
+## `POST /api/notify` — Mobile push + WhatsApp owner notifications
 
 Separate backend route; **no frontend files changed**. **Rate-limited** per IP + event, `5` requests/minute per running instance; not global across Vercel instances. **Not owner-only** unless a caller/server proxy adds it; no public fields are required. No secrets printed. `Cache-Control=no-store`. `runtime=nodejs`, `dynamic=force-dynamic`.
 
@@ -141,9 +141,9 @@ key=value
 - `visitor` → **Agent #66 HQ Telemetry Aggregator**
 - `subscription` → **Agent #79 Webhook Dispatcher**
 - `agent_alert` → **Agent #66 HQ Telemetry Aggregator**
-- `message` is URL-encoded before dispatch. Message max 3500 chars.
+- `message` max 3500 chars; ntfy receives plain text; CallMeBot text + Telegram text are escaped/encoded for their transports.
 - `app/api/agents/ops` automatically sends `agent_alert` on `503 provider_failure`, with `agentId`, `title`, `reason=provider_failure_503`. No notification on `200`, no `critical` field, no `fullSweep`.
-- `/api/agents/ops` `503` returns `notificationMayHaveBeenSent=true`, `noSideEffects=false`, `persistence=false`-style no persistence; `noSideEffects` in `/api/agents/ops` `200` remains true because no extra GHOST side effect is added to a successful model dispatch. **WhatsApp notification on `503` can be sent if configured.**
+- `/api/agents/ops` `503` returns `notificationMayHaveBeenSent=true`, `noSideEffects=false`, `persistence=false`-style no persistence; `noSideEffects` in `/api/agents/ops` `200` remains true because no extra GHOST side effect is added to a successful model dispatch. **Notification on `503` can be sent if any channel is configured.**
 
 ### Provider (CallMeBot Free WhatsApp, verified docs)
 ```http
@@ -153,16 +153,30 @@ GET https://api.callmebot.com/whatsapp.php?phone=<WHATSAPP_PHONE>&text=<URL_ENCO
 - Never print or commit phone number, `apikey`, token, secret, or passcode.
 - `WHATSAPP_PHONE`: your WhatsApp number with country code, as required by CallMeBot; no value included here.
 - `WHATSAPP_API_KEY`: key received from CallMeBot activation; no value included here.
-- Nothing sent if either env missing:
+- CallMeBot sends only if `WHATSAPP_PHONE` + `WHATSAPP_API_KEY` are both set. CallMeBot Free is personal-use; `https://callmebot.com{phone}` in a mandate is **not** the API URL. CallMeBot itself has a bot number that must be added + activation message `I allow callmebot to send me messages`; bot number/current availability must be checked on CallMeBot. No activation verified here.
+
+### Free mobile push: ntfy.sh
+- `POST https://ntfy.sh/<NTFY_TOPIC>`; server env only **`NTFY_TOPIC`**; no paid key. Topic name only; no `https://` in `NTFY_TOPIC`. No secret/value printed.
+- Headers `Title`, `Priority=high` for `agent_alert`, `Priority=default` otherwise; `Content-Type=text/plain`.
+- `sent=true` means at least one configured provider returned HTTP 2xx. No provider read/delivery receipt.
+- `502` `{ ok:false, error:"<provider>_..." }` only when no provider succeeded **and** a configured provider failed; provider body not returned. A failed optional provider doesn’t fail `POST` if another provider succeeds.
+- Skipped per provider `no_whatsapp_configured`, `no_ntfy_topic`, `no_telegram_token`, `no_telegram_chat_id`. If none configured:
 ```json
-{ "ok": true, "skipped": "no_whatsapp_configured" }
+{ "ok": true, "skipped": "no_notification_channels_configured" }
 ```
-- Success **when CallMeBot returns HTTP 2xx**:
+
+### Optional Telegram
+- **`TELEGRAM_BOT_TOKEN`** required; **`TELEGRAM_CHAT_ID`** also required for sending. No value printed.
+- `POST https://api.telegram.org/bot<token>/sendMessage`; JSON `{ chat_id, text, disable_notification }`; `agent_alert` `disable_notification=false`, others `true`. No secret in client; no secret in returned output.
+
+### Combined response
 ```json
 { "ok": true, "sent": true }
 ```
-`sent=true` means provider accepted the request, **not** proof of WhatsApp read/delivery. `502` `{ ok:false, error:"whatsapp_..." }` on provider/transport failure; provider body not returned.
-- CallMeBot Free is personal-use; `https://callmebot.com{phone}` in a mandate is **not** the API URL. CallMeBot itself has a bot number that must be added + activation message `I allow callmebot to send me messages`; bot number/current availability must be checked on CallMeBot. No activation verified here.
+or
+```json
+{ "ok": true, "skipped": "no_notification_channels_configured" }
+```
 
 ## Verification
 
